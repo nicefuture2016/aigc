@@ -112,7 +112,8 @@
   .fchip.active{background:var(--blue); color:#fff; border-color:var(--blue); font-weight:600;}
 
   /* ===== 对话生图 ===== */
-  .chatwrap{display:flex; gap:14px; height:calc(100vh - 120px); min-height:420px; position:relative; transition:padding-right .25s ease;}
+  .chatwrap{height:calc(100vh - 120px); min-height:420px; position:relative; overflow:hidden;}
+  .chatmain{display:flex; gap:14px; width:100%; height:100%; min-height:0;}
   .conv{flex:0 0 190px; flex-shrink:0; min-width:190px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; display:flex; flex-direction:column; min-height:0;}
   .conv .new{background:var(--blue); color:#fff; border-radius:8px; padding:8px; font-size:13px; font-weight:600; margin-bottom:10px;}
   .conv .new:hover{background:var(--blue2);}
@@ -233,9 +234,8 @@
   .chathead .libbtn{margin-left:auto;font-size:11px;color:var(--blue);background:var(--bluebg);border-radius:6px;padding:4px 12px;font-weight:600;border:1px solid transparent;}
   .chathead .libbtn:hover{background:#DCE8FB;}
   .chathead .libbtn.on{background:var(--blue);color:#fff;}
-  .genlibdrawer{position:absolute; top:0; right:0; bottom:0; width:320px; transform:translateX(115%); transition:transform .25s ease; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:12px; display:flex; flex-direction:column; min-height:0; z-index:20;}
+  .genlibdrawer{position:absolute; top:0; right:0; bottom:0; width:320px; transform:translateX(105%); transition:transform .28s ease; overflow:visible; background:#fff; border:1px solid var(--line); border-radius:12px; display:flex; flex-direction:column; min-height:0; z-index:20;}
   .chatwrap.drawer-open .genlibdrawer{transform:translateX(0);}
-  .chatwrap.drawer-open{padding-right:334px;}
   .dhead{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--text);flex-shrink:0;}
   .dhead .dclose{margin-left:auto;width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:16px;background:transparent;}
   .dhead .dclose:hover{background:#F2F6FD;color:var(--text);}
@@ -246,6 +246,11 @@
   .genlibtip{font-size:11px;color:var(--sub2);margin-left:auto;}
   .genlibgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
   .genlibdrawer .genlibgrid .mcard{border-radius:8px;}
+  .genlibdrawer .genlibgrid .rcard{border-radius:8px;}
+  .genlibdrawer .genlibgrid .rplace{border-radius:8px;font-size:9px;}
+  .genlibdrawer .genlibgrid .more{opacity:0; transition:opacity .15s; width:22px; height:22px; font-size:12px;}
+  .genlibdrawer .genlibgrid .rcard:hover .more{opacity:1;}
+  .genlibdrawer .genlibgrid .imenu{min-width:112px;}
   .genlibdrawer .genlibgrid .mcard .ph{aspect-ratio:1/1;border-radius:0;font-size:9px;}
   .genlibdrawer .genlibgrid .mcard .ph>span{font-size:9px;}
   .genlibdrawer .genlibgrid .mcard .ph .corner-tag{font-size:8px;padding:1px 4px;}
@@ -253,53 +258,16 @@
   .genlibdrawer .genlibgrid .mcard .body .t{font-size:10px;line-height:1.3;font-weight:600;}
   .genlibdrawer .genlibgrid .mcard .body .s{font-size:9px;margin-top:1px;}
 
-  /* 在线生图 */
-  .gen2{display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:16px;}
-  .gform{display:flex; flex-direction:column; gap:12px;}
-  .gtabs{display:flex; gap:4px; border-bottom:2px solid var(--line);}
-  .gtabs button{font-size:13px; padding:8px 14px; color:var(--sub); border-bottom:2px solid transparent; margin-bottom:-2px;}
-  .gtabs button.active{color:var(--blue); border-color:var(--blue); font-weight:700;}
   .grow{display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--sub);}
   .grow select,.grow .box{font-size:12px; border:1px solid var(--line); border-radius:6px; padding:5px 8px; background:#fff;}
-  .promptbox{border:1px solid var(--line); border-radius:8px; padding:8px; background:#fff;}
-  .promptbox textarea{width:100%; font-size:13px; min-height:64px; resize:vertical; line-height:1.6;}
-  .promptbox .tools{display:flex; align-items:center; gap:8px; margin-top:4px; font-size:11px; color:var(--sub);}
-  .promptbox .tools .tbtn{font-size:11px; color:var(--blue); border:1px solid var(--blue); border-radius:5px; padding:2px 8px;}
   .genbtn{background:var(--blue); color:#fff; font-size:14px; font-weight:700; border-radius:8px; padding:10px; text-align:center;}
   .genbtn:hover{background:var(--blue2);}
-  .paramsec{border:1px solid var(--line); border-radius:8px; padding:12px; background:#fff;}
-  .paramsec .pt{font-size:12px; font-weight:700; margin-bottom:8px;}
-  .paramsec .grid2{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
-  .paramsec label{font-size:11px; color:var(--sub); display:block; margin-bottom:3px;}
-  .paramsec input,.paramsec select{width:100%; font-size:12px; border:1px solid var(--line); border-radius:6px; padding:5px 8px; background:#fff;}
-  .paramsec .fold{margin-top:8px; border-top:1px dashed var(--line); padding-top:8px; font-size:12px; color:var(--sub);}
-  .gpanel{display:none;}
-  .gpanel.active{display:block;}
-  .pptag{font-size:11px; font-weight:700; color:#4A7DBF; margin-bottom:4px;}
-  .ptip2{background:#FFF8F0; border:1px solid #F3D9B8; border-radius:8px; margin-top:8px; overflow:hidden;}
-  .ptip2-hd{font-size:11px; font-weight:700; color:#B4661A; padding:8px 10px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; user-select:none;}
-  .ptip2-hd:hover{background:#FDF0DC;}
-  .ptip2-arr{transition:transform .2s; font-size:16px; color:#C98A3B; line-height:1;}
-  .ptip2.open .ptip2-arr{transform:rotate(180deg);}
-  .ptip2-words{display:none; flex-wrap:wrap; gap:6px; padding:0 10px 9px;}
-  .ptip2.open .ptip2-words{display:flex;}
-  .ptip2-words button{font-size:11px; line-height:1.35; border:none; border-radius:6px; padding:5px 9px; background:#F7B26B; color:#4A2E10; text-align:center;}
-  .ptip2-words button:hover{background:#F08A2C; color:#fff;}
-  .imode{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;}
-  .imode button{font-size:12px; border:1px solid var(--line); border-radius:16px; padding:5px 12px; color:var(--sub); background:#fff;}
-  .imode button.active{color:var(--blue); border-color:var(--blue); background:#EEF4FD; font-weight:600;}
   .upbox{border:1px dashed var(--line); border-radius:8px; padding:18px; text-align:center; color:var(--sub); font-size:13px; background:#FAFBFC; line-height:1.7; margin-bottom:10px;}
   .upnote{font-size:11px; color:#9AA4B2;}
   .thumbrow{display:flex; gap:12px; margin-bottom:10px; font-size:11px; color:var(--sub);}
   .thumbrow .tt{border:1px solid var(--line); border-radius:6px; padding:8px 14px; background:#fff;}
-  .libbar{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
-  .libbar .tbtn{font-size:12px; color:var(--blue); border:1px solid var(--blue); border-radius:5px; padding:5px 12px; background:#fff;}
   .genbtn.orange{background:#F08A2C;}
   .genbtn.orange:hover{background:#DD7A1C;}
-  #view-generate.libmode .sidepanel{display:none;}
-  #view-generate.libmode .gform{width:100%;}
-  .card.prev{min-height:300px; position:relative; display:flex; align-items:center; justify-content:center; margin-top:10px;}
-  .card .nodata{color:#B7BFCC; font-size:13px;}
   .sidepanel{display:flex; flex-direction:column; gap:12px;}
   .sidepanel .card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px;}
   .sidepanel .card h4{font-size:12px; margin-bottom:8px;}
@@ -552,6 +520,15 @@
   .pubfoot{display:flex; justify-content:flex-end; margin-top:14px;}
   .pubfoot .tb-btn{padding:8px 34px;}
   .pubdecl{font-size:11px; color:var(--sub); line-height:1.9; border-top:1px dashed var(--line); margin-top:16px; padding-top:12px;}
+  .tagbox{flex:1;}
+  .tagchips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;}
+  .tagchip{border:1px solid var(--line); background:#F8FAFD; border-radius:6px; padding:5px 12px; font-size:12px; color:var(--sub); cursor:pointer;}
+  .tagchip.on{border-color:var(--blue); color:var(--blue); background:var(--bluebg);}
+  .tagadd{display:flex; gap:8px; align-items:center;}
+  .tagadd input{flex:0 190px; border:1px solid var(--line); border-radius:8px; padding:7px 12px; font-size:12px; background:#F8FAFD;}
+  .tagadd button{white-space:nowrap;}
+  .sectlabel{font-size:13px; font-weight:700; color:var(--text); margin:22px 0 4px; padding-top:14px; border-top:1px dashed var(--line);}
+  .sectlabel:first-of-type{border-top:none; padding-top:0;}
 
   /* ===== 我的 / 收藏 ===== */
   .minehead{display:flex; align-items:center; gap:14px; margin-top:14px;}
@@ -639,6 +616,10 @@
   .sm-sp{font-size:12px; color:var(--sub); cursor:pointer;}
   .sm-sp b{color:#1A1B1C;}
   .sm-search{font-size:12px; border:1px solid var(--line); border-radius:6px; padding:5px 10px; width:130px;}
+  .mdl-filter{position:relative;}
+  .fav-drop{position:absolute; top:calc(100% + 4px); left:0; min-width:110px; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(20,28,40,.14); z-index:10; overflow:hidden;}
+  .fav-drop .fav-opt{font-size:12px; padding:8px 12px; cursor:pointer; color:var(--text);}
+  .fav-drop .fav-opt:hover{background:#F2F6FD; color:var(--blue);}
   .sm-tabs{display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:12px;}
   .sm-tabs button{font-size:12px; padding:6px 14px; color:var(--sub); border:none; background:none; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px;}
   .sm-tabs button.active{color:var(--blue); border-color:var(--blue); font-weight:600;}
@@ -665,13 +646,86 @@
   /* ===== 发送按钮置灰 ===== */
   .sendbtn:disabled{background:#C9D6EE; cursor:not-allowed; box-shadow:none;}
 
+  /* ===== 新增功能标识（本次 API 外接新增） ===== */
+  .newflag{display:inline-block; font-size:9px; font-weight:700; color:#fff; background:#F97316; border-radius:4px; padding:1px 6px; margin-left:6px; vertical-align:1px; letter-spacing:.5px;}
+  .newflag.outline{background:#fff; color:#F97316; border:1px solid #F97316;}
+  .newflag.inline{margin-left:0; margin-right:6px;}
+
+  /* ===== API 外接（BYOK） ===== */
+  .api-tag{position:absolute; top:6px; left:6px; font-size:9px; font-weight:600; border-radius:4px; padding:2px 7px; color:#fff; background:rgba(124,58,237,.85); z-index:2;}
+  .bub.bub-api{background:#F3EEFE; color:#7C3AED;}
+  .bub.bub-warn{background:#FFF7E8; color:#B7791F;}
+  .apibox{margin-top:18px; padding:16px; border:1px solid #E3D9F7; border-radius:12px; background:#FAF8FF;}
+  .apibox .apihead{display:flex; align-items:center; gap:8px; margin-bottom:4px;}
+  .apibox .apihead b{font-size:14px;}
+  .apibox .apidesc{font-size:11px; color:var(--sub); margin-bottom:12px; line-height:1.7;}
+  .apirow{display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;}
+  .apirow label{font-size:12px; color:var(--sub); width:88px; flex-shrink:0;}
+  .apirow select,.apirow input{border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-size:12px; background:#fff; width:280px;}
+  .apirow .tb-btn{padding:7px 14px; font-size:12px;}
+  .apiok{color:#1E8E4E; font-size:11px;}
+  .apierr{color:#C0392B; font-size:11px;}
+  .apikeylist{margin-top:12px; border-top:1px dashed #DCD2F5; padding-top:12px; display:none;}
+  .apikeyitem{display:flex; align-items:center; gap:10px; font-size:12px; padding:8px 10px; border-radius:8px; background:#fff; margin-bottom:6px;}
+  .apikeyitem .kn{font-weight:600; min-width:120px;}
+  .apikeyitem .kk{color:var(--sub); flex:1;}
+  .apikeyitem .ok{color:#1E8E4E; font-weight:600;}
+  .apikeyitem .no{color:#B7791F; font-weight:600;}
+  .apikeyitem .op{color:var(--blue); cursor:pointer;}
+  .apikeyitem .op.del{color:#C0392B;}
+
+  /* 模型菜单分组 */
+  .menu .mgrp{font-size:10px; color:var(--sub2); padding:6px 12px 2px; font-weight:700; letter-spacing:.5px; display:flex; align-items:center; gap:6px;}
+  .menu .mi .api-dot{display:inline-block; width:5px; height:5px; border-radius:50%; background:#7C3AED; margin-right:5px; vertical-align:1px;}
+  .menu .mgrp .grp-tag{font-size:9px; font-weight:600; color:var(--sub2); background:#F1F4F9; border-radius:4px; padding:1px 6px; letter-spacing:0;}
+  #menuModel{max-height:288px; overflow-y:auto;}
+  .menu .menu-more{display:flex; align-items:center; justify-content:center; gap:4px; font-size:12px; color:var(--blue); padding:8px 10px; border-top:1px solid var(--line); margin-top:4px; cursor:pointer;}
+  .menu .menu-more:hover{background:#F2F6FD;}
+
+  /* ===== 模型选择大弹窗 ===== */
+  .mdloverlay{position:fixed; inset:0; background:rgba(15,22,30,.62); z-index:86; display:none; align-items:center; justify-content:center; padding:20px;}
+  .mdloverlay.open{display:flex;}
+  .mdlview{background:#fff; border-radius:14px; padding:16px; max-width:min(720px,94vw); width:100%; max-height:86vh; display:flex; flex-direction:column;}
+  .mdlview .head{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+  .mdlview .head h3{font-size:15px; font-weight:700; white-space:nowrap;}
+  .mdlview .head .close{margin-left:auto; width:30px; height:30px; border-radius:8px; background:#F2F4F8; color:var(--text); font-size:16px; display:flex; align-items:center; justify-content:center;}
+  .mdlview .head .close:hover{background:#E4E8F0;}
+  .mdlsearch{flex:1; max-width:340px; display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:8px; padding:6px 11px; color:var(--sub2); background:#F8FAFD; font-size:12px;}
+  .mdlsearch input{flex:1; font-size:12px;}
+  .mdlbody{overflow-y:auto; padding-right:4px;}
+  .mdlgrp{margin-bottom:14px;}
+  .mdlgrp .ghead{display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:var(--sub2); padding:4px 2px 8px;}
+  .mdlgrp .ghead .grp-tag{font-size:9px; font-weight:600; color:var(--sub2); background:#F1F4F9; border-radius:4px; padding:1px 6px;}
+  .mdllist{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px;}
+  .mdlcard{border:1px solid var(--line); border-radius:10px; overflow:hidden; cursor:pointer; transition:all .12s; position:relative; background:#fff;}
+  .mdlcard:hover{border-color:#3B6FE0; box-shadow:0 6px 18px rgba(29,78,216,.12);}
+  .mdlcard.selected{border-color:#3B6FE0; box-shadow:0 0 0 1.5px #3B6FE0 inset;}
+  .mdlcard .ph{aspect-ratio:1/1; border-radius:0; display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; font-weight:600; padding:0 10px; text-align:center;}
+  .mdlcard .ph .ph-type{position:absolute; top:6px; left:6px; font-size:9px; color:#fff; background:rgba(20,28,40,.6); border-radius:4px; padding:2px 6px;}
+  .mdlcard .ph .ph-base{font-size:13px; font-weight:600; letter-spacing:.5px;}
+  .mdlcard .chk{z-index:3;}
+  .mdlcard .mb{padding:8px 10px;}
+  .mdlcard .mn{font-size:12px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .mdlcard .ms{font-size:10px; color:var(--sub); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .mdlcard .chk{position:absolute; top:8px; right:8px; width:18px; height:18px; border-radius:50%; background:#3B6FE0; color:#fff; display:none; align-items:center; justify-content:center; font-size:11px;}
+  .mdlcard.selected .chk{display:flex;}
+  .mdl-empty{grid-column:1/-1; text-align:center; color:var(--sub); padding:30px; font-size:12px;}
+
+  /* 置灰（API 模式不支持项） */
+  .sel.disabled{opacity:.5;}
+  .sel.disabled button{cursor:not-allowed;}
+  .advsec.api-mode .advgroup .f{opacity:.45; pointer-events:none;}
+  .advsec.api-mode .advgroup .f:first-child,.advsec.api-mode .advgroup .f:nth-child(2){opacity:1; pointer-events:auto;}
+  .advsec.api-mode .advgt::after{content:"API 模式仅支持 尺寸 / 数量 / 种子"; font-size:10px; color:#7C3AED; font-weight:400; margin-left:8px;}
+  .apinote{font-size:11px; color:#7C3AED; background:#F3EEFE; border-radius:8px; padding:7px 10px; margin-bottom:10px; line-height:1.6;}
+
   @media (max-width:900px){
-    .chatwrap{flex-direction:column; height:auto; min-height:0;}
+    .chatwrap{height:auto; min-height:0;}
+    .chatmain{flex-direction:column; height:auto; min-height:0;}
     .conv{flex:none; flex-direction:row; overflow-x:auto; gap:6px;}
     .conv .new{margin-bottom:0; flex-shrink:0;}
     .conv .item{white-space:nowrap; flex-shrink:0;}
     .chat{min-height:70vh;}
-    .gen2{grid-template-columns:1fr;}
     .trainbody{grid-template-columns:1fr;}
     .top-search{display:none;}
     .core{gap:14px;}
@@ -694,7 +748,6 @@
         <div class="mi" data-tsel="模型" data-view="model">模型</div>
         <div class="mi" data-tsel="AI画廊" data-view="gallery">AI画廊</div>
         <div class="mi" data-tsel="工作流" data-view="workflow">工作流</div>
-        <div class="mi" data-tsel="设计图库" data-view="library">设计图库</div>
       </div>
     </div>
     <div class="top-search"><input id="topSearchInput" placeholder="搜索模型"><button class="search-go" id="topSearchGo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button></div>
@@ -704,8 +757,7 @@
     <button class="tb-btn info" id="pubBtn">上传<span class="arr" style="font-size:15px;margin-left:6px;line-height:1;">▾</span>
       <div class="dd" id="pubDD">
         <div class="mi" data-act="上传模型">上传模型</div>
-        <div class="mi" data-act="上传AI图片">上传AI图片</div>
-        <div class="mi" data-act="上传设计图片">上传设计图片</div>
+        <div class="mi" data-act="上传工作流">上传工作流</div>
       </div>
     </button>
     <button class="tb-btn" data-goto="mine">我的发布</button>
@@ -741,7 +793,6 @@
   <button data-view="model">模型</button>
   <button data-view="gallery">AI画廊</button>
   <button data-view="workflow">工作流</button>
-  <button data-view="library">设计图库</button>
 </div>
 
 <main>
@@ -753,60 +804,59 @@
 
   <div class="sec-head"><h2>精选图片</h2><span class="all" data-view="gallery">查看全部 &gt;</span></div>
   <div class="grid4" id="homeImgs"></div>
-
-  <div class="sec-head"><h2>精选图库</h2><span class="all" data-view="library">查看全部 &gt;</span></div>
-  <div class="grid4" id="homeLibs"></div>
 </section>
 
 <!-- ===== 对话生图 ===== -->
 <section class="view" id="view-chat">
   <div class="chatwrap" id="chatWrap">
-    <aside class="conv">
-      <button class="new" id="newConv">+ 新对话</button>
-      <div id="convList"></div>
-    </aside>
-    <div class="chat">
-      <div class="chathead"><b id="convTitle">对话生图</b><span class="badge">Chat Image</span><button class="libbtn" id="genLibBtn">生图记录</button></div>
-      <div class="flow" id="flow"></div>
-      <div class="inputbox">
-        <div class="inrow">
-          <label class="uploadbtn" id="uploadBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span class="tip">支持一次上传4张参考图</span>
-            <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
-          </label>
-          <div class="infield">
-            <div class="inref" id="inRef" style="display:none;"></div>
-            <textarea id="promptInput" rows="1" placeholder="描述物流场景，或选下方场景模板，如：一辆正在装货的集装箱卡车，傍晚"></textarea>
-            <button class="translatebtn" id="translateBtn" title="翻译成中文/英文"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h9M6.5 3v2M4 5c0 4 3 7 7 8M11 5c-1 4-3 6-6 7"/><path d="M13 19l4-9 4 9M14.5 16.5h5"/></svg></button>
+    <div class="chatmain" id="chatMain">
+      <aside class="conv">
+        <button class="new" id="newConv">+ 新对话</button>
+        <div id="convList"></div>
+      </aside>
+      <div class="chat">
+        <div class="chathead"><b id="convTitle">对话生图</b><span class="badge">Chat Image</span><button class="libbtn" id="genLibBtn">生图记录</button></div>
+        <div class="flow" id="flow"></div>
+        <div class="inputbox">
+          <div class="inrow">
+            <label class="uploadbtn" id="uploadBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span class="tip">支持一次上传4张参考图</span>
+              <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
+            </label>
+            <div class="infield">
+              <div class="inref" id="inRef" style="display:none;"></div>
+              <textarea id="promptInput" rows="1" placeholder="描述物流场景，或选下方场景模板，如：一辆正在装货的集装箱卡车，傍晚"></textarea>
+              <button class="translatebtn" id="translateBtn" title="翻译成中文/英文"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h9M6.5 3v2M4 5c0 4 3 7 7 8M11 5c-1 4-3 6-6 7"/><path d="M13 19l4-9 4 9M14.5 16.5h5"/></svg></button>
+            </div>
+            <button class="sendbtn" id="sendBtn">发送</button>
           </div>
-          <button class="sendbtn" id="sendBtn">发送</button>
-        </div>
-        <div class="settings">
-          <div class="sel" id="selModel"><button><span class="l">模型</span><span id="modelVal">Qwen-Image</span><span class="arr">▾</span></button><div class="menu" id="menuModel"></div></div>
-          <div class="sel" id="selScene"><button><span class="l">场景</span><span id="sceneVal">未选择</span><span class="arr">▾</span></button><div class="menu" id="menuScene"></div></div>
-          <div class="sel" id="selSize"><button><span class="l">尺寸</span><span id="sizeVal">1:1</span><span class="arr">▾</span></button><div class="menu" id="menuSize"></div></div>
-          <div class="sel" id="selCount"><button><span class="l">数量</span><span id="countVal">2张</span><span class="arr">▾</span></button><div class="menu" id="menuCount"></div></div>
-          <div class="sel" id="selLora"><button><span class="l">LoRA风格</span><span id="loraVal">未选择</span><span class="arr">▾</span></button></div>
-        </div>
-        <div class="advsec" id="advSec">
-          <div class="advhd" id="advToggle">高级参数设置<span class="hint">采样器 / 步数 / CFG / 种子 · 批次与每批数量</span><span class="arr">▾</span><button class="advclose" id="advClose" type="button">收起</button></div>
-          <div class="advbd" id="advBody">
-            <div class="advgroup">
-              <div class="advgt">生成参数（文生图 / 图生图）</div>
-              <div class="advgrid">
-                <div class="f"><label>采样器(Sampler)</label><select id="advSampler"><option>DPM++ 2M</option><option>Euler a</option><option>Euler</option><option>DDIM</option></select></div>
-                <div class="f"><label>噪声调度器类型</label><select id="advSched"><option>normal</option></select></div>
-                <div class="f"><label>采样迭代步数(Steps)</label><input id="advSteps" value="25" type="text"></div>
-                <div class="f"><label>生成批次(Batch)</label><div class="sliderrow"><input type="range" id="advBatch" min="1" max="5" value="1"><span id="advBatchV">1</span></div></div>
-                <div class="f"><label>每批数量(Per)</label><div class="sliderrow"><input type="range" id="advPer" min="1" max="5" value="2"><span id="advPerV">2</span></div></div>
-                <div class="f"><label>提示词相关性(CFG Scale)</label><input id="advCfg" value="7" type="text"></div>
-                <div class="f"><label>随机种子(seed)</label><input id="advSeed" value="-1" type="text"></div>
+          <div class="settings">
+            <div class="sel" id="selModel"><button><span class="l">模型</span><span id="modelVal">SDXL 1.0 底模</span><span class="arr">▾</span></button><div class="menu" id="menuModel"></div></div>
+            <div class="sel" id="selScene"><button><span class="l">场景</span><span id="sceneVal">未选择</span><span class="arr">▾</span></button><div class="menu" id="menuScene"></div></div>
+            <div class="sel" id="selSize"><button><span class="l">尺寸</span><span id="sizeVal">1:1</span><span class="arr">▾</span></button><div class="menu" id="menuSize"></div></div>
+            <div class="sel" id="selCount"><button><span class="l">数量</span><span id="countVal">2张</span><span class="arr">▾</span></button><div class="menu" id="menuCount"></div></div>
+            <div class="sel" id="selLora"><button><span class="l">LoRA风格</span><span id="loraVal">未选择</span><span class="arr">▾</span></button></div>
+          </div>
+          <div class="advsec" id="advSec">
+            <div class="advhd" id="advToggle">高级参数设置<span class="hint">采样器 / 步数 / CFG / 种子 · 批次与每批数量</span><span class="arr">▾</span><button class="advclose" id="advClose" type="button">收起</button></div>
+            <div class="advbd" id="advBody">
+              <div class="advgroup">
+                <div class="advgt">生成参数（文生图 / 图生图）</div>
+                <div class="advgrid">
+                  <div class="f"><label>采样器(Sampler)</label><select id="advSampler"><option>DPM++ 2M</option><option>Euler a</option><option>Euler</option><option>DDIM</option></select></div>
+                  <div class="f"><label>噪声调度器类型</label><select id="advSched"><option>normal</option></select></div>
+                  <div class="f"><label>采样迭代步数(Steps)</label><input id="advSteps" value="25" type="text"></div>
+                  <div class="f"><label>生成批次(Batch)</label><div class="sliderrow"><input type="range" id="advBatch" min="1" max="5" value="1"><span id="advBatchV">1</span></div></div>
+                  <div class="f"><label>每批数量(Per)</label><div class="sliderrow"><input type="range" id="advPer" min="1" max="5" value="2"><span id="advPerV">2</span></div></div>
+                  <div class="f"><label>提示词相关性(CFG Scale)</label><input id="advCfg" value="7" type="text"></div>
+                  <div class="f"><label>随机种子(seed)</label><input id="advSeed" value="-1" type="text"></div>
+                </div>
               </div>
             </div>
           </div>
+          <div class="foot">AI生成内容可能有误，请注意核实 · 本原型仅模拟交互，不真实调用生成能力</div>
         </div>
-        <div class="foot">AI生成内容可能有误，请注意核实 · 本原型仅模拟交互，不真实调用生成能力</div>
       </div>
     </div>
     <aside class="genlibdrawer" id="genLibDrawer">
@@ -816,163 +866,6 @@
   </div>
 </section>
 
-<!-- ===== 在线生图 ===== -->
-<section class="view" id="view-generate">
-  <div class="page-title">在线生图</div>
-  <div class="page-sub">Stable Diffusion Web · 文生图 / 图生图 / 超清放大 / 个人AI图库</div>
-  <div class="gen2">
-    <div class="gform">
-      <div class="gtabs">
-        <button class="active" data-gtab="t2t">文生图</button>
-        <button data-gtab="i2i">图生图</button>
-        <button data-gtab="ups">超清放大</button>
-        <button data-gtab="lib">个人AI图库</button>
-      </div>
-      <div class="grow">
-        <span>Stable Diffusion 模型(ckpt)</span>
-        <select><option>Qwen-Image</option><option>Flux.2 klein</option><option>SDXL 1.0</option><option>Flux.1 schnell</option></select>
-        <span>VAE模型 替换</span><select><option>Automatic</option></select>
-      </div>
-      <div class="gpanel active" id="gp-t2t">
-        <div class="promptbox">
-          <div class="pptag">正向提示词</div>
-          <textarea placeholder="请输入提示词"></textarea>
-          <div class="tools"><button class="tbtn">AI扩写</button><span>翻译</span><span style="margin-left:auto;">0 提示词</span></div>
-          <div class="ptip2">
-            <div class="ptip2-hd" data-box="pos">快捷提示词 · 正向<span class="ptip2-arr">▾</span></div>
-            <div class="ptip2-words" data-box="pos">
-              <button data-ptip="modern warehouse, logistics center">现代物流仓库<br>modern warehouse</button>
-              <button data-ptip="automated sorting line">自动化分拣线<br>automated sorting line</button>
-              <button data-ptip="container yard">集装箱堆场<br>container yard</button>
-              <button data-ptip="seaport panorama, dock">港口码头全景<br>seaport panorama</button>
-              <button data-ptip="truck fleet, freight">货运卡车车队<br>truck fleet</button>
-              <button data-ptip="cold storage, refrigerated">冷链冷库<br>cold storage</button>
-              <button data-ptip="high-rise rack warehouse">高位货架仓库<br>high-rise rack warehouse</button>
-              <button data-ptip="forklift operation">叉车作业<br>forklift operation</button>
-              <button data-ptip="drone delivery">无人机配送<br>drone delivery</button>
-              <button data-ptip="quality inspection bench">质检工作台<br>quality inspection</button>
-              <button data-ptip="aerial view, logistics park">物流园区鸟瞰<br>aerial view</button>
-              <button data-ptip="photorealistic lighting">写实光影<br>photorealistic</button>
-            </div>
-          </div>
-        </div>
-        <div class="promptbox">
-          <div class="pptag">负向提示词</div>
-          <textarea style="min-height:48px;">(nsfw:2),ng_deepnegative_v1_75t,(low quality:1.4),badhandv4,EasyNegative,(worst quality:1.6),sexy,(naked:2),ugly,deformed,noisy,blurry,distorted,out_of_focus</textarea>
-          <div class="tools"><button class="tbtn">AI扩写</button><span>翻译</span><span style="margin-left:auto;">0 提示词</span></div>
-          <div class="ptip2">
-            <div class="ptip2-hd" data-box="neg">快捷提示词 · 负向<span class="ptip2-arr">▾</span></div>
-            <div class="ptip2-words" data-box="neg">
-              <button data-ptip="blurry, low quality">模糊低质<br>blurry, low quality</button>
-              <button data-ptip="deformed, distorted">变形扭曲<br>deformed</button>
-              <button data-ptip="text artifacts, watermark">文字乱码/水印<br>text artifacts</button>
-              <button data-ptip="non-logistics scene">非物流场景<br>non-logistics scene</button>
-              <button data-ptip="overexposed">过曝<br>overexposed</button>
-              <button data-ptip="color distortion">色彩失真<br>color distortion</button>
-              <button data-ptip="cluttered background">背景杂乱<br>cluttered background</button>
-              <button data-ptip="damaged vehicles">破损车辆<br>damaged vehicles</button>
-            </div>
-          </div>
-        </div>
-        <div class="paramsec">
-          <div class="pt">生成参数</div>
-          <div class="grid2">
-            <div><label>采样器(Sampler)</label><select><option>DPM++ 2M</option><option>Euler a</option><option>Euler</option><option>DDIM</option></select></div>
-            <div><label>噪声调度器类型</label><select><option>normal</option></select></div>
-            <div><label>采样迭代步数(Steps)</label><input value="25"></div>
-            <div><label>宽度 × 高度</label><input value="1024 × 1024"></div>
-            <div><label>生成批次 / 每批数量</label><input value="1 / 1"></div>
-            <div><label>提示词相关性(CFG Scale)</label><input value="7"></div>
-            <div><label>随机种子(seed)</label><input value="-1"></div>
-          </div>
-        </div>
-      </div>
-      <div class="gpanel" id="gp-i2i">
-        <div class="imode"><button class="active">图生图</button><button>图生图(涂鸦重绘)</button><button>局部重绘</button><button>局部重绘(上传蒙版)</button></div>
-        <div class="upbox" style="min-height:88px;">点击或拖入图片<br><span class="upnote">支持 jpg / png / webp，单张不超过30M</span></div>
-        <div class="promptbox">
-          <div class="pptag">正向提示词</div>
-          <textarea placeholder="请输入提示词"></textarea>
-          <div class="tools"><button class="tbtn">AI扩写</button><span>翻译</span><span style="margin-left:auto;">0 提示词</span></div>
-          <div class="ptip2">
-            <div class="ptip2-hd" data-box="pos">快捷提示词 · 正向<span class="ptip2-arr">▾</span></div>
-            <div class="ptip2-words" data-box="pos">
-              <button data-ptip="modern warehouse, logistics center">现代物流仓库<br>modern warehouse</button>
-              <button data-ptip="automated sorting line">自动化分拣线<br>automated sorting line</button>
-              <button data-ptip="container yard">集装箱堆场<br>container yard</button>
-              <button data-ptip="seaport panorama, dock">港口码头全景<br>seaport panorama</button>
-              <button data-ptip="truck fleet, freight">货运卡车车队<br>truck fleet</button>
-              <button data-ptip="cold storage, refrigerated">冷链冷库<br>cold storage</button>
-              <button data-ptip="high-rise rack warehouse">高位货架仓库<br>high-rise rack warehouse</button>
-              <button data-ptip="forklift operation">叉车作业<br>forklift operation</button>
-              <button data-ptip="drone delivery">无人机配送<br>drone delivery</button>
-              <button data-ptip="quality inspection bench">质检工作台<br>quality inspection</button>
-              <button data-ptip="aerial view, logistics park">物流园区鸟瞰<br>aerial view</button>
-              <button data-ptip="photorealistic lighting">写实光影<br>photorealistic</button>
-            </div>
-          </div>
-        </div>
-        <div class="promptbox">
-          <div class="pptag">负向提示词</div>
-          <textarea style="min-height:48px;">(nsfw:2),ng_deepnegative_v1_75t,(low quality:1.4),badhandv4,EasyNegative,(worst quality:1.6),sexy,(naked:2),ugly,deformed,noisy,blurry,distorted,out_of_focus</textarea>
-          <div class="tools"><button class="tbtn">AI扩写</button><span>翻译</span><span style="margin-left:auto;">0 提示词</span></div>
-          <div class="ptip2">
-            <div class="ptip2-hd" data-box="neg">快捷提示词 · 负向<span class="ptip2-arr">▾</span></div>
-            <div class="ptip2-words" data-box="neg">
-              <button data-ptip="blurry, low quality">模糊低质<br>blurry, low quality</button>
-              <button data-ptip="deformed, distorted">变形扭曲<br>deformed</button>
-              <button data-ptip="text artifacts, watermark">文字乱码/水印<br>text artifacts</button>
-              <button data-ptip="non-logistics scene">非物流场景<br>non-logistics scene</button>
-              <button data-ptip="overexposed">过曝<br>overexposed</button>
-              <button data-ptip="color distortion">色彩失真<br>color distortion</button>
-              <button data-ptip="cluttered background">背景杂乱<br>cluttered background</button>
-              <button data-ptip="damaged vehicles">破损车辆<br>damaged vehicles</button>
-            </div>
-          </div>
-        </div>
-        <div class="paramsec">
-          <div class="pt">生成参数</div>
-          <div class="grid2">
-            <div><label>缩放模式</label><select><option>拉伸原图</option><option>剪裁原图</option><option>填充空白</option></select></div>
-            <div><label>调整分辨率</label><select><option>按比例缩放</option></select></div>
-            <div><label>采样器(Sampler)</label><select><option>Euler a</option></select></div>
-            <div><label>噪声调度器类型</label><select><option>normal</option></select></div>
-            <div><label>采样迭代步数(Steps)</label><input value="20"></div>
-            <div><label>生成批次 / 每批数量</label><input value="1 / 1"></div>
-            <div><label>宽度</label><input value="512"></div>
-            <div><label>高度</label><input value="512"></div>
-            <div><label>提示词相关性(CFG Scale)</label><input value="7"></div>
-          </div>
-        </div>
-      </div>
-      <div class="gpanel" id="gp-ups">
-        <div class="upbox" style="min-height:110px;">点击或拖入图片<br><span class="upnote">支持 jpg / png / webp，单张不超过30M</span></div>
-        <div class="paramsec">
-          <div class="pt">生成参数</div>
-          <div class="grid2">
-            <div><label>方法</label><select><option>MultiDiffusion</option></select></div>
-            <div><label>重绘幅度(Denoising)</label><input value="0.75"></div>
-            <div><label>放大算法</label><select><option>R-ESRGAN 4x+</option><option>Lanczos</option><option>Nearest</option></select></div>
-            <div><label>调整分辨率</label><select><option>按比例缩放</option></select></div>
-            <div><label>宽度</label><input value="0"></div>
-            <div><label>高度</label><input value="0"></div>
-            <div><label>效果增强</label><select><option>全面增强Enhance</option></select></div>
-            <div><label>增强程度</label><input value="1"></div>
-          </div>
-        </div>
-      </div>
-      <div class="gpanel" id="gp-lib">
-        <div class="libbar"><button class="tbtn">刷新</button><button class="tbtn">上传到我的AI图片</button><button class="tbtn">上传到我的图库</button><button class="tbtn">批量管理</button></div>
-        <div class="gridm" id="genLibGrid"></div>
-      </div>
-    </div>
-    <div class="sidepanel">
-      <div class="genbtn" id="genRun">开始生图</div>
-      <div class="card prev"><div class="nodata" id="genPrev">无数据</div></div>
-      <div class="card"><h4>提示</h4><div style="font-size:11px;color:var(--sub);line-height:1.8;">支持中文提示词自动翻译为英文。<br>生成结果保存在个人AI图库，可检索复用。</div></div>
-    </div>
-  </div>
-</section>
 
 <!-- ===== 工作流模型广场（导航tab） ===== -->
 <section class="view" id="view-workflow">
@@ -1090,7 +983,7 @@
       <div class="toolrow"><button>开始裁剪</button><button class="genbtn" style="padding:8px 26px;" id="trainNext1">下一步</button></div>
     </div>
     <div class="sidepanel">
-      <div class="card"><h4>训练说明</h4><div style="font-size:11px;color:var(--sub);line-height:1.9;">上传物流场景图片集（集装箱、卡车、仓库、分拣等）<br>自动打标后训练LoRA<br>训练产物可在在线生图 / 对话生图中作为基底模型调用</div></div>
+      <div class="card"><h4>训练说明</h4><div style="font-size:11px;color:var(--sub);line-height:1.9;">上传物流场景图片集（集装箱、卡车、仓库、分拣等）<br>自动打标后训练LoRA<br>训练产物可在对话生图中作为基底模型调用</div></div>
     </div>
   </div>
   <!-- 步骤2 设置参数 -->
@@ -1203,7 +1096,7 @@
 <!-- ===== 模型广场 ===== -->
 <section class="view" id="view-model">
   <div class="page-title">模型</div>
-  <div class="page-sub">模型广场 · 官方内置物流行业模型库（基底模型 + 行业LoRA）</div>
+  <div class="page-sub">模型广场 · 平台内置模型库（SD / FLUX 基底模型 + 物流行业 LoRA）</div>
   <div class="fbar"><span class="lb">分类：</span><button class="fchip active">全部</button><button class="fchip">仓储仓库</button><button class="fchip">货运卡车</button><button class="fchip">集装箱</button><button class="fchip">港口码头</button><button class="fchip">冷链物流</button><button class="fchip">分拣配送</button><button class="fchip">质检场景</button><button class="fchip">物流设备</button></div>
   <div class="gridm" id="modelGrid"></div>
 </section>
@@ -1214,14 +1107,6 @@
   <div class="page-sub">AI画廊 · 官方内置物流场景作品</div>
   <div class="fbar"><span class="lb">分类：</span><button class="fchip active">全部</button><button class="fchip">仓储仓库</button><button class="fchip">货运卡车</button><button class="fchip">集装箱</button><button class="fchip">港口码头</button><button class="fchip">冷链物流</button><button class="fchip">分拣配送</button><button class="fchip">质检场景</button><button class="fchip">物流设备</button></div>
   <div class="grid4" id="galleryGrid"></div>
-</section>
-
-<!-- ===== 设计图库 ===== -->
-<section class="view" id="view-library">
-  <div class="page-title">设计图库</div>
-  <div class="page-sub">设计图库 · 官方内置物流视觉素材</div>
-  <div class="fbar"><span class="lb">分类：</span><button class="fchip active">全部</button><button class="fchip">仓储仓库</button><button class="fchip">货运卡车</button><button class="fchip">集装箱</button><button class="fchip">港口码头</button><button class="fchip">冷链物流</button><button class="fchip">分拣配送</button><button class="fchip">质检场景</button><button class="fchip">物流设备</button></div>
-  <div class="grid4" id="libGrid"></div>
 </section>
 
 <!-- ===== 训练管理（训练记录清单） ===== -->
@@ -1299,15 +1184,11 @@
         <button class="tb-btn primary" id="mdChatGo">生图</button>
       </div>
       <div class="mdbtns" id="mdDlBtns">
-        <button class="tb-btn">加入模型库</button>
+        <button class="tb-btn" id="mdFavBtn">收藏</button>
         <button class="tb-btn">下载(15.00GB)</button>
       </div>
       <div class="mdsect"><b>版本介绍</b><p class="mdintro" id="mdIntro">—</p></div>
     </div>
-  </div>
-  <div class="mdcmt" id="mdCmtBox">
-    <div class="mdcreator"><b>讨论 0</b><span style="margin-left:auto;font-size:11px;color:var(--sub);">最新 · 最热</span></div>
-    <div class="idcomment"><input placeholder="请发表评论~"><button class="tb-btn primary">发送</button></div>
   </div>
 </section>
 
@@ -1323,6 +1204,7 @@
     </div>
     <div class="right">
       <div class="mdcreator" id="idCreatorRow"><span class="ava">I</span><span>管理员</span></div>
+      <div class="mdbtns" id="idFavRow"><button class="tb-btn" id="idFavBtn">收藏</button></div>
       <div class="genpanel">
         <div class="gphead"><b>生成信息</b><span><button class="tb-btn" id="idCopy">全部复制</button><button class="tb-btn primary" id="idOneGo">一键生成</button></span></div>
         <div class="gprow"><span class="k">引用模型</span><span class="v">暂无引用模型</span></div>
@@ -1332,10 +1214,6 @@
         <div class="gpbox" id="idNeg">—</div>
         <div class="gprow"><span class="k">参数</span></div>
         <div class="gpparams" id="idParams"></div>
-      </div>
-      <div id="idCmtBox">
-        <div class="mdcreator" style="margin-top:12px;"><b>讨论 0</b><span style="margin-left:auto;font-size:11px;color:var(--sub);">最新 · 最热</span></div>
-        <div class="idcomment"><input placeholder="请发表评论~"><button class="tb-btn primary">发送</button></div>
       </div>
     </div>
   </div>
@@ -1356,47 +1234,9 @@
       <div class="mdhead"><h2 id="wfName">工作流名称</h2><div class="mdmeta" id="wfMeta"></div></div>
       <div class="mdcreator"><span class="ava">I</span><span>管理员</span></div>
       <div class="mdbtns"><button class="tb-btn primary" id="wfRunGo">运行工作流</button></div>
-      <div class="mdbtns" id="wfDlBtns"><button class="tb-btn">加入模型库</button><button class="tb-btn">下载(15.00GB)</button></div>
+      <div class="mdbtns" id="wfDlBtns"><button class="tb-btn" id="wfFavBtn">收藏</button><button class="tb-btn">下载(15.00GB)</button></div>
       <div class="mdsect"><b>模型介绍</b><p class="mdintro" id="wfIntro">—</p></div>
     </div>
-  </div>
-  <div class="mdcmt" id="wfCmtBox">
-    <div class="mdcreator"><b>讨论 0</b><span style="margin-left:auto;font-size:11px;color:var(--sub);">最新 · 最热</span></div>
-    <div class="idcomment"><input placeholder="请发表评论~"><button class="tb-btn primary">发送</button></div>
-  </div>
-</section>
-
-<!-- ===== 上传AI图片 ===== -->
-<section class="view" id="view-publish-img">
-  <div class="detailtop"><button class="tb-btn" id="backPub1">返回</button><div class="page-title" style="margin:0;flex:1;">上传AI图片</div></div>
-  <div class="pubbox">
-    <div class="pubdrop"><div class="pubdrop-in">拖拽图片到此处或点击上传<br><span>请勿上传裸露、暴力、血腥或其他包含非法信息的图片</span><br><span>最多可上传8张图片，图片不超过30M</span></div></div>
-    <div class="pubnote">上传成功后将保存到「我的发布」，仅自己可见</div>
-    <div class="pubrow"><label>图片标题 *</label><input placeholder="请输入图片标题"><span class="cnt">0/30</span></div>
-    <div class="pubrow"><label>图片类别 *</label>
-      <div class="sel" style="width:280px;" id="catSel1"><span id="catVal1">请选择图片类别</span><span class="arr">▾</span>
-        <div class="imenu" id="catDD1"></div>
-      </div>
-    </div>
-    <div class="pubrow"><label>描述信息</label><textarea class="pubta" placeholder="请输入描述信息"></textarea></div>
-    <div class="pubfoot"><button class="tb-btn primary" id="pubGo1">上传</button></div>
-  </div>
-</section>
-
-<!-- ===== 上传设计图片 ===== -->
-<section class="view" id="view-publish-lib">
-  <div class="detailtop"><button class="tb-btn" id="backPub2">返回</button><div class="page-title" style="margin:0;flex:1;">上传设计图片</div></div>
-  <div class="pubbox">
-    <div class="pubdrop"><div class="pubdrop-in">拖拽图片到此处或点击上传<br><span>请勿上传裸露、暴力、血腥或其他包含非法信息的图片</span><br><span>最多可上传1张图片，图片不超过30M</span></div></div>
-    <div class="pubnote">上传成功后将保存到「我的发布」，仅自己可见</div>
-    <div class="pubrow"><label>图片标题 *</label><input placeholder="请输入图片标题"><span class="cnt">0/30</span></div>
-    <div class="pubrow"><label>图片类别 *</label>
-      <div class="sel" style="width:280px;" id="catSel2"><span id="catVal2">请选择图片类别</span><span class="arr">▾</span>
-        <div class="imenu" id="catDD2"></div>
-      </div>
-    </div>
-    <div class="pubrow"><label>描述信息</label><textarea class="pubta" placeholder="请输入描述信息"></textarea></div>
-    <div class="pubfoot"><button class="tb-btn primary" id="pubGo2">上传</button></div>
   </div>
 </section>
 
@@ -1405,12 +1245,28 @@
   <div class="detailtop"><button class="tb-btn" id="backPub3">返回</button><div class="page-title" style="margin:0;flex:1;">上传模型</div></div>
   <div class="pubbox">
     <div class="pubrow"><label>模型名称 *</label><input placeholder="请输入模型名称"><span class="cnt">0/30</span></div>
-    <div class="pubrow"><label>原创内容 *</label><span class="chk"><input type="radio" name="ori1" checked>原创</span><span class="chk"><input type="radio" name="ori1">转载</span></div>
-    <div class="pubrow"><label>模型类别 *</label>
-      <div class="sel" style="width:280px;" id="catSel3"><span id="catVal3">请选择模型类别</span><span class="arr">▾</span>
+    <div class="pubrow"><label>模型类型 *</label>
+      <div class="sel" style="width:280px;" id="typeSel3"><span id="typeVal3">请选择模型类型</span><span class="arr">▾</span>
+        <div class="imenu" id="typeDD3"></div>
+      </div>
+    </div>
+    <div class="pubrow"><label>基础底模 *</label>
+      <div class="sel" style="width:280px;" id="baseSel3"><span id="baseVal3">请选择基础底模</span><span class="arr">▾</span>
+        <div class="imenu" id="baseDD3"></div>
+      </div>
+    </div>
+    <div class="pubrow"><label>应用场景 *</label>
+      <div class="sel" style="width:280px;" id="catSel3"><span id="catVal3">请选择应用场景</span><span class="arr">▾</span>
         <div class="imenu" id="catDD3"></div>
       </div>
     </div>
+    <div class="pubrow"><label>标签 *</label>
+      <div class="tagbox">
+        <div class="tagchips" id="modelTagChips"></div>
+        <div class="tagadd"><input id="modelTagInput" placeholder="输入新标签"><button class="tb-btn" id="modelTagAdd">添加</button><button class="tb-btn" id="modelTagClear">移除所有</button></div>
+      </div>
+    </div>
+    <div class="pubrow"><label>触发词</label><input placeholder="LoRA 触发词（选填，生图提示词中需包含）"><span class="cnt">选填</span></div>
     <div class="pubrow"><label>描述</label><textarea class="pubta" placeholder="请输入描述内容"></textarea></div>
     <div class="pubrow"><label>上传文件 *</label>
       <div class="upbox">点击选择文件或拖拽文件到此区域<br><span class="upnote">可接受的文件：.ckpt、.pt、.safetensors、.bin、.zip、.yaml、.yml</span></div>
@@ -1429,19 +1285,41 @@
   <div class="detailtop"><button class="tb-btn" id="backPub4">返回</button><div class="page-title" style="margin:0;flex:1;">上传工作流</div></div>
   <div class="pubbox">
     <div class="pubsteps"><span class="on">1 创建工作流</span><span>2 添加版本</span><span>3 上传文件</span><span>4 上传图片</span></div>
+
+    <div class="sectlabel">创建工作流</div>
     <div class="pubrow"><label>工作流名称 *</label><input placeholder="请输入工作流名称"><span class="cnt">0/30</span></div>
-    <div class="pubrow"><label>原创内容 *</label><span class="chk"><input type="radio" name="ori2" checked>原创</span><span class="chk"><input type="radio" name="ori2">转载</span></div>
     <div class="pubrow"><label>工作流类别 *</label>
       <div class="sel" style="width:280px;" id="catSel4"><span id="catVal4">请选择工作流类别</span><span class="arr">▾</span>
         <div class="imenu" id="catDD4"></div>
       </div>
     </div>
-    <div class="pubrow"><label>描述</label><textarea class="pubta" placeholder="请输入描述内容"></textarea></div>
-    <div class="pubrow"><label>用户使用权限</label>
-      <div class="lic"><span class="chk"><input type="checkbox" checked>允许在本平台在线使用</span><span class="chk"><input type="checkbox">允许下载工作流</span></div>
-      <div class="lic"><span class="chk"><input type="checkbox" checked>生成图片可出售或用于商业目的</span></div>
+    <div class="pubrow"><label>标签 *</label>
+      <div class="tagbox">
+        <div class="tagchips" id="wfTagChips"></div>
+        <div class="tagadd"><input id="wfTagInput" placeholder="输入新标签"><button class="tb-btn" id="wfTagAdd">添加</button><button class="tb-btn" id="wfTagClear">移除所有</button></div>
+      </div>
     </div>
-    <div class="pubfoot"><button class="tb-btn primary" id="pubGo4">下一步</button></div>
+    <div class="pubrow"><label>描述</label><textarea class="pubta" placeholder="请输入描述内容"></textarea></div>
+
+    <div class="sectlabel">添加版本</div>
+    <div class="pubrow"><label>版本名称 *</label><input placeholder="请输入版本名称"><span class="cnt">0/30</span></div>
+    <div class="pubrow"><label>版本介绍</label><textarea class="pubta" placeholder="请输入版本介绍"></textarea></div>
+
+    <div class="sectlabel">上传文件</div>
+    <div class="pubrow"><label>上传文件 *</label>
+      <div class="upbox">点击选择文件或拖拽文件到此区域<br><span class="upnote">可接受的文件：.json（工作流编排文件）</span></div>
+    </div>
+    <div class="pubrow"><label>上传附件</label>
+      <div class="upbox">点击选择文件或拖拽文件到此区域<br><span class="upnote">可接受的文件：.zip / .rar（配套素材、模型引用等）</span></div>
+    </div>
+
+    <div class="sectlabel">上传图片</div>
+    <div class="pubrow"><label>预览图 *</label>
+      <div class="upbox">拖拽图片到此处或点击上传<br><span class="upnote">最多可上传 4 张预览图，png / jpg，单张不超过 30M</span></div>
+    </div>
+
+
+    <div class="pubfoot"><button class="tb-btn primary" id="pubGo4">上传</button></div>
     <div class="pubdecl">声明：1. 请勿转载境外工作流 2. 请勿上传色情、暴力等违法内容 3. 您所上传的内容需使用具有合法来源的数据 4. 不得侵害他人依法享有的知识产权</div>
   </div>
 </section>
@@ -1450,16 +1328,15 @@
 <section class="view" id="view-mine">
   <div class="minehead">
     <span class="ava" style="width:52px;height:52px;font-size:22px;">I</span>
-    <div class="minfo"><div class="mname">普通用户</div><div class="msub">在这里管理你上传的模型、图片与工作流（仅自己可见）</div></div>
+    <div class="minfo"><div class="mname">普通用户</div><div class="msub">在这里管理你上传的模型与工作流（仅自己可见）</div></div>
     <button class="tb-btn" id="editProfile">编辑个人资料</button>
   </div>
   <div class="minetabs"><button class="active" data-mtab="publish">我的发布</button><button data-mtab="fav">我的收藏</button><button data-mtab="settings">账号设置</button></div>
   <div class="minewrap">
     <div class="mineside">
       <div class="mside-title">我的发布</div>
-      <div class="mside-item active" data-mcat="img">AI图片 <b>33</b></div>
-      <div class="mside-item" data-mcat="lib">图库 <b>0</b></div>
-      <div class="mside-item" data-mcat="model">模型 <b>33</b></div>
+      <div class="mside-item active" data-mcat="model">模型 <b>9</b></div>
+      <div class="mside-item" data-mcat="wf">工作流 <b>6</b></div>
     </div>
     <div class="minegrid">
       <div class="sec-head"><h2 id="mineTitle">我的模型</h2></div>
@@ -1480,9 +1357,8 @@
   <div class="minewrap">
     <div class="mineside">
       <div class="mside-title">我的收藏</div>
-      <div class="mside-item active" data-mcat="img">AI图片 <b>16</b></div>
-      <div class="mside-item" data-mcat="lib">图库 <b>6</b></div>
-      <div class="mside-item" data-mcat="model">模型 <b>24</b></div>
+      <div class="mside-item active" data-mcat="img">AI图片 <b>8</b></div>
+      <div class="mside-item" data-mcat="model">模型 <b>9</b></div>
       <div class="mside-item" data-mcat="wf">工作流 <b>6</b></div>
     </div>
     <div class="minegrid">
@@ -1511,10 +1387,13 @@
     <div class="sm-bar">
       <button class="tb-btn orange active" data-smtab="official">官方</button>
       <button class="tb-btn" data-smtab="mine">我的</button>
-      <span class="sm-sp">排序：<b>最新</b> ▾</span>
-      <span class="sm-sp">筛选 ▾</span>
-      <input class="sm-search" placeholder="请输入">
-      <button class="tb-btn primary">搜索</button>
+      <span class="sm-sp mdl-filter" id="smFilterBtn">筛选：<b id="smFilterLabel">全部</b> ▾</span>
+      <div class="fav-drop" id="smFilterDrop" style="display:none;">
+        <div class="fav-opt" data-filter="all">全部</div>
+        <div class="fav-opt" data-filter="fav">我的收藏</div>
+      </div>
+      <input class="sm-search" id="smKW" placeholder="请输入">
+      <button class="tb-btn primary" id="smSearchBtn">搜索</button>
     </div>
     <div class="sm-tabs"><button class="active">CheckPoint</button></div>
     <div class="sm-grid" id="smGrid"></div>
@@ -1583,6 +1462,26 @@
   </div>
 </div>
 
+<!-- ===== 生图模型选择大弹窗（对齐训练基础模型选择弹窗） ===== -->
+<div class="modal" id="mdlOverlay">
+  <div class="mcard-modal" style="width:960px;max-width:94vw;">
+    <div class="lmhead"><h3>选择模型</h3><button id="mdlClose">×</button></div>
+    <div class="sm-bar">
+      <button class="tb-btn orange active" data-mdltab="official">官方</button>
+      <button class="tb-btn" data-mdltab="mine">我的</button>
+      <span class="sm-sp mdl-filter" id="mdlFilterBtn">筛选：<b id="mdlFilterLabel">全部</b> ▾</span>
+      <div class="fav-drop" id="mdlFilterDrop" style="display:none;">
+        <div class="fav-opt" data-filter="all">全部</div>
+        <div class="fav-opt" data-filter="fav">我的收藏</div>
+      </div>
+      <input class="sm-search" id="mdlKW" placeholder="请输入">
+      <button class="tb-btn primary" id="mdlSearchBtn">搜索</button>
+    </div>
+    <div class="sm-tabs"><button class="active">CheckPoint</button></div>
+    <div class="sm-grid" id="mdlBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1603,7 +1502,7 @@ function showView(name){
   if(name==='wfgen') setTimeout(function(){drawWfLinks();},60);
   closeAllDD(); closeAllMenus();
   /* 核心功能页沉浸式：隐藏核心卡片+导航条；内容页显示 */
-  var immersive=['chat','generate','wfgen','train','trainlist','traindetail','mdetail','idetail','wfdetail','publish-img','publish-lib','publish-model','publish-wf','mine','fav','settings'].indexOf(name)>-1;
+  var immersive=['chat','wfgen','train','trainlist','traindetail','mdetail','idetail','wfdetail','publish-model','publish-wf','mine','fav','settings'].indexOf(name)>-1;
   var coreEl=document.querySelector('.core'), navEl=document.querySelector('.navrow');
   if(coreEl) coreEl.style.display=immersive?'none':'flex';
   if(navEl) navEl.style.display=immersive?'none':'flex';
@@ -1614,7 +1513,7 @@ document.querySelectorAll('[data-view]').forEach(function(el){el.addEventListene
 document.querySelectorAll('[data-goto]').forEach(function(el){el.addEventListener('click',function(){
   var t=el.getAttribute('data-goto');
   showView(t);
-  if(t==='mine')renderMine('img','');
+  if(t==='mine')renderMine('model','');
   if(t==='fav')renderFav('img');
 });});
 
@@ -1627,9 +1526,7 @@ document.querySelectorAll('.dd .mi[data-act]').forEach(function(mi){
     var a=mi.getAttribute('data-act');
     if(a==='退出登录'){openLogout();}
     if(a==='账号设置'){showView('settings');}
-    else if(a==='上传AI图片'){showView('publish-img');}
-    else if(a==='上传设计图片'){showView('publish-lib');}
-    else if(a==='上传模型'){showView('publish-model');}
+    if(a==='上传模型'){showView('publish-model');}
     else if(a==='上传工作流'){showView('publish-wf');}
     else {toast('原型演示：'+a);}
     closeAllDD();
@@ -1643,13 +1540,13 @@ document.addEventListener('click',function(e){
 function ph(seed){return PALETTES[[0,1,2,3,4,5][seed%6]];}
 function mcardHtml(g,label,type1,type2,stats,src){
   src=src||'official';
-  var corner=src==='mine'?'<span class="corner-tag mine">我的</span>':'<span class="corner-tag official">官方</span>';
+  var corner=src==='mine'?'<span class="corner-tag mine">我的</span>':(src==='api'?'<span class="api-tag">API</span>':'<span class="corner-tag official">官方</span>');
   return '<div class="mcard"><div class="ph" style="background:'+ph(g)+'">'+corner+'<span>'+label+'</span><span style="position:absolute;bottom:6px;right:6px;font-size:9px;background:rgba(0,0,0,.32);padding:1px 6px;border-radius:4px;">AI生成</span></div><div class="body"><div class="tagrow"><span class="tag '+(type1==='CheckPoint'?'ck':(type1==='LoRA'?'sd':''))+'">'+type1+'</span><span class="tag">'+type2+'</span></div><div class="t">'+label+'</div><div class="stats">'+stats+'</div></div></div>';
 }
-function imgHtml(g,label,sub,src,noCorner){
+function imgHtml(g,label,sub,src,noCorner,apiFlag){
   src=src||'official';
   var corner=noCorner?'':(src==='mine'?'<span class="corner-tag mine">我的</span>':'<span class="corner-tag official">官方</span>');
-  return '<div class="mcard"><div class="ph" style="background:'+ph(g)+'">'+corner+'<span>'+label+'</span><span style="position:absolute;bottom:6px;right:6px;font-size:9px;background:rgba(0,0,0,.32);padding:1px 6px;border-radius:4px;">AI生成</span></div><div class="body"><div class="t">'+label+'</div><div class="s" style="font-size:11px;color:var(--sub);margin-top:2px;">'+sub+'</div></div></div>';
+  return '<div class="mcard"><div class="ph" style="background:'+ph(g)+'">'+corner+(apiFlag?'<span class="api-tag">API</span>':'')+'<span>'+label+'</span><span style="position:absolute;bottom:6px;right:6px;font-size:9px;background:rgba(0,0,0,.32);padding:1px 6px;border-radius:4px;">AI生成</span></div><div class="body"><div class="t">'+label+'</div><div class="s" style="font-size:11px;color:var(--sub);margin-top:2px;">'+sub+'</div></div></div>';
 }
 function st(d,p,c,l){return '<i>↓'+d+'</i><i>▶'+p+'</i><i>◎'+c+'</i><i>👍'+l+'</i>';}
 
@@ -1670,37 +1567,54 @@ document.querySelectorAll('#homeModels .mcard').forEach(function(c,idx){c.onclic
 var homeImgs=['港口码头黄昏','仓库内部全景','集装箱堆场','冷链冷库','质检工作台','运输车队','分拣俯拍','堆场全景'];
 document.getElementById('homeImgs').innerHTML=homeImgs.map(function(t,i){return imgHtml(i,t,'精选图片');}).join('');
 document.querySelectorAll('#homeImgs .mcard').forEach(function(c,idx){c.onclick=function(){renderIDetail(homeImgs[idx],'精选图片');showView('idetail');};});
-var homeLibs=['物流场景模板库','集装箱素材','仓储素材','分拣素材','冷链素材','港口素材','免抠卡车','物流插画'];
-document.getElementById('homeLibs').innerHTML=homeLibs.map(function(t,i){return imgHtml(i,t,'设计图库');}).join('');
-document.querySelectorAll('#homeLibs .mcard').forEach(function(c,idx){c.onclick=function(){renderIDetail(homeLibs[idx],'设计图库');showView('idetail');};});
 
 var wfData=[['仓储仓库写实','Workflow','ComfyUI',st('37','12','21','9')],['集装箱特写','Workflow','ComfyUI',st('26','4','18','11')],['港口码头全景','Workflow','ComfyUI',st('31','6','22','13')],['分拣流水线','Workflow','ComfyUI',st('45','2','29','17')],['冷链仓库','Workflow','ComfyUI',st('22','3','14','8')],['质检场景','Workflow','ComfyUI',st('28','5','17','10')],['货运卡车车队','Workflow','ComfyUI',st('19','1','11','6')],['仓库自动化分拣','Workflow','ComfyUI',st('24','4','15','9')],['堆场调度工作流','Workflow','ComfyUI',st('17','2','10','5')],['港机设备工作流','Workflow','ComfyUI',st('15','0','9','4')]];
 document.getElementById('wfGrid').innerHTML=wfData.map(function(w,i){return mcardHtml(i,w[0],w[1],w[2],w[3]);}).join('');
 document.querySelectorAll('#wfGrid .mcard').forEach(function(c,idx){c.onclick=function(){renderWfDetail(wfData[idx][0]);showView('wfdetail');};});
 
-var modelData=[['Qwen-Image 底模','基础底模','开源','文字渲染强'],['Flux.2 klein 底模','基础底模','开源','写实标杆'],['SDXL 1.0 底模','基础底模','开源','生态最大'],['Flux.1 schnell 底模','基础底模','开源','快速出图'],['集装箱堆场LoRA','LoRA','Flux.1 D','集装箱'],['货运卡车LoRA','LoRA','Flux.1 D','货运卡车'],['仓储仓库LoRA','LoRA','Flux.1 D','仓储仓库'],['港口码头LoRA','LoRA','Flux.1 D','港口码头'],['冷链场景LoRA','LoRA','Flux.1 D','冷链物流'],['分拣配送LoRA','LoRA','Flux.1 D','分拣配送'],['质检场景LoRA','LoRA','Flux.1 D','质检场景'],['物流人物LoRA','LoRA','Flux.1 D','物流人物'],['仓库自动化LoRA','LoRA','Flux.1 D','仓储仓库'],['堆场调度LoRA','LoRA','Flux.1 D','集装箱'],['物流无人机LoRA','LoRA','Flux.1 D','物流设备'],['港机设备LoRA','LoRA','SDXL 1.0','物流设备']];
+var modelData=[['SD 1.5 底模','基础底模','SD 1.5','LoRA生态最大'],['SDXL 1.0 底模','基础底模','SDXL','兼容海量LoRA'],['SD 3.5 Large 底模','基础底模','SD 3.5','画质最强'],['FLUX.1 dev 底模','基础底模','FLUX.1','写实标杆'],['FLUX.1 schnell 底模','基础底模','FLUX.1','快速出图'],['集装箱堆场LoRA','LoRA','Flux.1 D','集装箱'],['货运卡车LoRA','LoRA','Flux.1 D','货运卡车'],['仓储仓库LoRA','LoRA','Flux.1 D','仓储仓库'],['港口码头LoRA','LoRA','Flux.1 D','港口码头'],['冷链场景LoRA','LoRA','Flux.1 D','冷链物流'],['分拣配送LoRA','LoRA','Flux.1 D','分拣配送'],['质检场景LoRA','LoRA','Flux.1 D','质检场景'],['物流人物LoRA','LoRA','Flux.1 D','物流人物'],['仓库自动化LoRA','LoRA','Flux.1 D','仓储仓库'],['堆场调度LoRA','LoRA','Flux.1 D','集装箱'],['物流无人机LoRA','LoRA','Flux.1 D','物流设备'],['港机设备LoRA','LoRA','SDXL 1.0','物流设备']];
 document.getElementById('modelGrid').innerHTML=modelData.map(function(m,i){return mcardHtml(i,m[0],m[1],m[2],'下载 '+(i+3)*137);}).join('');
 document.querySelectorAll('#modelGrid .mcard').forEach(function(c,idx){c.onclick=function(){renderMDetail(modelData[idx][0],modelData[idx][1],modelData[idx][2]);showView('mdetail');};});
 
 var galleryData=['港口码头黄昏','仓库自动化','集装箱吊装','冷链冷库','质检工作台','货运车队','分拣流水线','堆场全景','岸桥装卸','仓储货架','冷链运输','分拣中心'];document.getElementById('galleryGrid').innerHTML=galleryData.map(function(t,i){return imgHtml(i,t,'AI画廊 · 物流行业');}).join('');
 document.querySelectorAll('#galleryGrid .mcard').forEach(function(c,idx){c.onclick=function(){renderIDetail(galleryData[idx],'AI画廊');showView('idetail');};});
-var libData=[['集装箱素材','PNG'],['仓储背景','JPG'],['运输车队','PNG'],['分拣素材','PNG'],['冷链素材','PNG'],['港口素材','JPG'],['免抠卡车','PNG'],['物流插画','AI'],['3D堆场','3D'],['质检图标','SVG'],['冷库背景','JPG'],['码头航拍','PNG']];
-document.getElementById('libGrid').innerHTML=libData.map(function(l,i){return imgHtml(i,l[0],'设计图库 · '+l[1]);}).join('');
-document.querySelectorAll('#libGrid .mcard').forEach(function(c,idx){c.onclick=function(){renderIDetail(libData[idx][0],'设计图库');showView('idetail');};});
 
 document.querySelectorAll('.fbar .fchip').forEach(function(c){c.onclick=function(){c.parentNode.querySelectorAll('.fchip').forEach(function(x){x.classList.remove('active');});c.classList.add('active');};});
 
 /* ===== 对话生图 ===== */
-var MODELS=[{name:'Qwen-Image',sub:'中文理解强 · 默认推荐 · 开源'},{name:'Flux.2 klein',sub:'开源质量标杆 · 大场景写实'},{name:'SDXL 1.0',sub:'兼容海量LoRA · 生态成熟'},{name:'Z-Image',sub:'轻量快速 · 开源'}];
+var MODELS=[
+  {name:'SD 1.5 底模',base:'SD 1.5',sub:'LoRA生态最大',pal:PALETTES[0]},
+  {name:'FLUX.1 dev 底模',base:'FLUX.1',sub:'写实质量标杆',pal:PALETTES[1]},
+  {name:'SDXL 1.0 底模',base:'SDXL 1.0',sub:'生态最大',pal:PALETTES[2]},
+  {name:'FLUX.1 schnell 底模',base:'FLUX.1',sub:'快速出图',pal:PALETTES[3]},
+  {name:'写实摄影底模',base:'SDXL 1.0',sub:'真实光影',pal:PALETTES[4]},
+  {name:'高清人像底模',base:'FLUX.1',sub:'人像细节',pal:PALETTES[5]},
+  {name:'建筑空间底模',base:'SD 1.5',sub:'场景透视',pal:PALETTES[0]},
+  {name:'极速出图底模',base:'SD 1.5',sub:'低显存快出',pal:PALETTES[2]}
+];
+/* ===== API 外接（BYOK）· 预制厂商模板 ===== */
+var API_PROVIDERS={
+  ark:{name:'火山引擎方舟',models:['即梦·豆包 Seedream','即梦·豆包 Seedream 4.5'],url:'console.volcengine.com/ark',tip:'在方舟控制台「API Key 管理」创建；未开通的模型需先到控制台开通'},
+  dashscope:{name:'阿里云百炼',models:['通义万相 Wan','Qwen-Image'],url:'bailian.console.aliyun.com',tip:'在百炼控制台「API Key 管理」创建；北京/新加坡地域 Key 不通用'},
+  zhipu:{name:'智谱开放平台',models:['智谱 CogView-4','智谱 GLM-Image'],url:'bigmodel.cn',tip:'在智谱开放平台「个人中心 → API Keys」创建'}
+};
+var API_MODELS=[
+  {name:'即梦·豆包 Seedream',provider:'ark',sub:'火山方舟 · 平台已接入 · 可直接使用'},
+  {name:'通义万相 Wan',provider:'dashscope',sub:'阿里云百炼 · 平台已接入 · 可直接使用'},
+  {name:'智谱 CogView-4',provider:'zhipu',sub:'智谱开放平台 · 平台已接入 · 可直接使用'}
+];
+function apiProviderName(p){return API_PROVIDERS[p]?API_PROVIDERS[p].name:p;}
+function isApiModel(name){return API_MODELS.some(function(m){return m.name===name;});}
+function apiProviderOf(name){var m=API_MODELS.filter(function(x){return x.name===name;})[0];return m?m.provider:null;}
 var SCENES=[
-  {name:'仓储仓库',zh:'大型自动化仓储仓库内部，高层货架整齐排列，叉车正在搬运货物，明亮日光灯照明，广角镜头，写实摄影',model:'Qwen-Image',size:'1:1'},
-  {name:'货运卡车',zh:'一辆白色厢式货运卡车停在仓库装货区，侧面视角，工人正在装货，傍晚光线，写实',model:'Qwen-Image',size:'1:1'},
-  {name:'集装箱',zh:'集装箱堆场全景，彩色集装箱整齐堆叠，龙门吊正在吊装，蓝天白云，写实',model:'Flux.2 klein',size:'3:2'},
-  {name:'港口码头',zh:'大型集装箱港口码头，岸桥起重机正在装卸船舶，海面停靠货轮，黄昏金色光线，航拍视角，写实',model:'Flux.2 klein',size:'3:2'},
-  {name:'冷链物流',zh:'冷链冷库内部，低温环境雾气，成排冷藏货架堆放冷冻货物，穿防寒服工人操作，冷白灯光，写实',model:'Qwen-Image',size:'1:1'},
-  {name:'分拣配送',zh:'快递分拣中心内部，自动化分拣流水线，传送带上包裹快速分流，操作台旁工作人员扫码，明亮车间，写实',model:'Qwen-Image',size:'1:1'},
-  {name:'质检场景',zh:'质检工作台，货物样品放在检验台，质检员手持扫码枪核对标签，明亮照明，特写，写实',model:'Qwen-Image',size:'1:1'},
-  {name:'物流设备',zh:'物流设备特写，叉车、堆高机、AGV搬运机器人在仓库通道作业，工业设备质感，浅景深，写实',model:'Flux.2 klein',size:'1:1'}
+  {name:'仓储仓库',zh:'大型自动化仓储仓库内部，高层货架整齐排列，叉车正在搬运货物，明亮日光灯照明，广角镜头，写实摄影',model:'SDXL 1.0 底模',size:'1:1'},
+  {name:'货运卡车',zh:'一辆白色厢式货运卡车停在仓库装货区，侧面视角，工人正在装货，傍晚光线，写实',model:'SDXL 1.0 底模',size:'1:1'},
+  {name:'集装箱',zh:'集装箱堆场全景，彩色集装箱整齐堆叠，龙门吊正在吊装，蓝天白云，写实',model:'FLUX.1 dev 底模',size:'3:2'},
+  {name:'港口码头',zh:'大型集装箱港口码头，岸桥起重机正在装卸船舶，海面停靠货轮，黄昏金色光线，航拍视角，写实',model:'FLUX.1 dev 底模',size:'3:2'},
+  {name:'冷链物流',zh:'冷链冷库内部，低温环境雾气，成排冷藏货架堆放冷冻货物，穿防寒服工人操作，冷白灯光，写实',model:'SDXL 1.0 底模',size:'1:1'},
+  {name:'分拣配送',zh:'快递分拣中心内部，自动化分拣流水线，传送带上包裹快速分流，操作台旁工作人员扫码，明亮车间，写实',model:'SDXL 1.0 底模',size:'1:1'},
+  {name:'质检场景',zh:'质检工作台，货物样品放在检验台，质检员手持扫码枪核对标签，明亮照明，特写，写实',model:'SDXL 1.0 底模',size:'1:1'},
+  {name:'物流设备',zh:'物流设备特写，叉车、堆高机、AGV搬运机器人在仓库通道作业，工业设备质感，浅景深，写实',model:'FLUX.1 dev 底模',size:'1:1'}
 ];
 var SIZES=[
   {name:'1:1',res:'1024×1024'},
@@ -1714,24 +1628,24 @@ var SIZES=[
 function makeAiMsg(o){
   var n=o.count||(o.images?o.images.length:2),imgs=o.images||[];
   for(var i=imgs.length;i<n;i++){imgs.push(i);}
-  return {t:'ai',status:o.status||'ok',model:o.model||'Qwen-Image',size:o.size||'1:1',count:n,images:imgs,sceneName:o.sceneName||null,note:o.note||'',time:o.time||nowTime()};
+  return {t:'ai',status:o.status||'ok',model:o.model||'SDXL 1.0 底模',size:o.size||'1:1',count:n,images:imgs,sceneName:o.sceneName||null,note:o.note||'',time:o.time||nowTime(),source:o.source||'local'};
 }
 var CONVS={
   'new1':{title:'新对话',msgs:[]},
   'c1':{title:'今日·集装箱港口',msgs:[
     {t:'user',text:'生成一张港口集装箱堆场，龙门吊装卸，黄昏',time:'14:20'},
-    makeAiMsg({model:'Qwen-Image',size:'3:2',count:2,sceneName:'港口码头',time:'14:21'})
+    makeAiMsg({model:'即梦·豆包 Seedream',size:'3:2',count:2,sceneName:'港口码头',time:'14:21',source:'api'})
   ]},
   'c2':{title:'昨天·仓库内部',msgs:[
     {t:'user',text:'生成一张自动化仓库内部照片',time:'昨天 16:02'},
-    makeAiMsg({model:'Qwen-Image',size:'1:1',count:3,sceneName:'仓储仓库',time:'昨天 16:03'})
+    makeAiMsg({model:'SDXL 1.0 底模',size:'1:1',count:3,sceneName:'仓储仓库',time:'昨天 16:03'})
   ]},
   'c3':{title:'周一·分拣配送',msgs:[
     {t:'user',text:'生成一张快递分拣中心内部，传送带分拣包裹',time:'周一 10:15'},
-    makeAiMsg({model:'Qwen-Image',size:'1:1',count:1,sceneName:'分拣配送',time:'周一 10:16'})
+    makeAiMsg({model:'SDXL 1.0 底模',size:'1:1',count:1,sceneName:'分拣配送',time:'周一 10:16'})
   ]}
 };
-var state={convId:'new1',view:'home',model:'Qwen-Image',scene:null,size:'1:1',count:2,refImages:[],cnTypes:[],lora:null,generating:false};
+var state={convId:'new1',view:'home',model:'SDXL 1.0 底模',scene:null,size:'1:1',count:2,refImages:[],cnTypes:[],lora:null,generating:false};
 var convOrder=['new1','c1','c2','c3'];
 var flowEl=document.getElementById('flow'),convListEl=document.getElementById('convList'),convTitleEl=document.getElementById('convTitle'),promptEl=document.getElementById('promptInput');
 var genLibBtn=document.getElementById('genLibBtn');
@@ -1771,6 +1685,7 @@ function msgEl(m){
     if(m.status==='ok'){sb.innerHTML='<span class="bub bub-ok"><span class="dot"></span>生成成功</span>';}
     else{sb.innerHTML='<span class="bub bub-fail"><span class="dot"></span>生成失败</span>';}
     sb.innerHTML+='<span class="bub bub-info">模型 <b>'+m.model+'</b></span>';
+    if(m.source==='api'){sb.innerHTML+='<span class="bub bub-api">API 调用</span>';}
     sb.innerHTML+='<span class="bub bub-info">尺寸 <b>'+m.size+'</b></span>';
     sb.innerHTML+='<span class="bub bub-info">数量 <b>'+m.count+'张</b></span>';
     box.appendChild(sb);
@@ -1792,6 +1707,7 @@ function rcard(idx,m){
   var card=document.createElement('div');card.className='rcard';
   var ph=document.createElement('div');ph.className='rplace';ph.style.background=PALETTES[m.images[idx]%PALETTES.length];
   ph.innerHTML='<span>图'+(idx+1)+' · AI生成</span>';
+  if(m.source==='api'){var at=document.createElement('span');at.className='api-tag';at.textContent='API';ph.appendChild(at);}
   var aitag=document.createElement('div');aitag.className='ai-tag';aitag.textContent='AI生成';ph.appendChild(aitag);
   var more=document.createElement('button');more.className='more';more.textContent='···';ph.appendChild(more);
   var menu=document.createElement('div');menu.className='imenu';
@@ -1855,7 +1771,8 @@ function fakeGenerate(fromText){
   var sb=document.getElementById('sendBtn');sb.disabled=true;
   setTimeout(function(){
     conv.msgs.pop();
-    conv.msgs.push(makeAiMsg({model:state.model,size:state.size,count:state.count,sceneName:sceneName,note:'已生成'+state.count+'张'+sceneName+'场景图（'+state.model+' · '+advGenDesc()+'）',time:nowTime()}));
+    var apiMode=isApiModel(state.model);
+    conv.msgs.push(makeAiMsg({model:state.model,size:state.size,count:state.count,sceneName:sceneName,source:apiMode?'api':'local',note:'已生成'+state.count+'张'+sceneName+'场景图（'+state.model+(apiMode?' · API 调用':'')+' · '+advGenDesc()+'）',time:nowTime()}));
     state.generating=false;sb.disabled=false;renderConv();
   },1600);
 }
@@ -1875,6 +1792,7 @@ function applyScene(s){
   document.getElementById('sceneVal').textContent=s.name;
   document.getElementById('modelVal').textContent=s.model;
   document.getElementById('sizeVal').textContent=s.size;
+  updateApiUI();
   toast('已应用场景模板：'+s.name+'（提示词已填入，可修改）');
 }
 var CONTROLNETS=[
@@ -1926,6 +1844,17 @@ function renderCnThumbs(){
 function renderCnSel(){
   cnSelEl.innerHTML='';
   if(!cnData.length) return;
+  if(isApiModel(state.model)){
+    var tip=document.createElement('div');tip.className='apinote';
+    tip.textContent='当前为 API 模型，仅支持参考图直接图生图；ControlNet 逐项控制由本地模型提供';
+    cnSelEl.appendChild(tip);
+    var b=document.createElement('button');
+    b.className='cnchip none active';
+    b.textContent='不选择ControlNet（直接图生图）';
+    b.onclick=function(){cnData[cnActive].cnKey='none';renderCnThumbs();renderCnSel();updateCnPrev();};
+    cnSelEl.appendChild(b);
+    return;
+  }
   var cur=cnData[cnActive].cnKey;
   CONTROLNETS.forEach(function(c){
     var b=document.createElement('button');
@@ -2026,10 +1955,10 @@ function thumbHtml(src){
   return '<div style="width:38px;height:38px;border-radius:6px;background:'+PALETTES[idx%PALETTES.length]+';display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;flex-shrink:0;">原图</div>';
 }
 function upscaleImage(idx,m){
-  var conv=CONVS[state.convId];
   if(state.generating)return;
   state.generating=true;document.getElementById('sendBtn').disabled=true;
-  var um={t:'user',text:'对这张图片进行超清放大（MultiDiffusion · R-ESRGAN 4x+ · 重绘0.75）',ref:['img'+(m.images[idx]||0)],time:nowTime()};
+  var conv=CONVS[state.convId];
+  var um={t:'user',text:'对这张图片进行超清放大',ref:['img'+(m.images[idx]||0)],time:nowTime()};
   conv.msgs.push(um);
   conv.msgs.push({t:'ai',gening:true,text:'正在超清放大…（预计20秒）',time:nowTime()});
   renderConv();
@@ -2069,22 +1998,48 @@ document.getElementById('advPer').addEventListener('input',advCount);
 /* 生图记录抽屉（个人AI图库并入对话生图） */
 function openGenLib(){
   chatWrapEl.classList.add('drawer-open');
-  chatWrapEl.style.paddingRight='334px';
   genLibBtn.classList.add('on');
   renderGenLibDrawer();
 }
 function closeGenLib(){
   chatWrapEl.classList.remove('drawer-open');
-  chatWrapEl.style.paddingRight='';
   genLibBtn.classList.remove('on');
 }
 function renderGenLibDrawer(){
   var body=document.getElementById('genLibBody');
   if(!body)return;
-  body.innerHTML='<div class="genlibbar"><button class="tbtn">刷新</button><button class="tbtn">发布到AI画廊</button><button class="tbtn">发布到设计图库</button><button class="tbtn">批量管理</button></div><div class="genlibtip">共 '+GEN_LIBS.length+' 张生成图 · 含对话生图 / 在线生图 / 超清放大结果</div><div class="genlibgrid" id="genLibGrid2"></div>';
+  body.innerHTML='<div class="genlibbar"><button class="tbtn">刷新</button><button class="tbtn">批量管理</button></div><div class="genlibgrid" id="genLibGrid2"></div>';
   var g=document.getElementById('genLibGrid2');
-  g.innerHTML=GEN_LIBS.map(function(t,i){return imgHtml(i,t,'生图记录','official',true);}).join('');
-  g.querySelectorAll('.mcard').forEach(function(c,idx){c.onclick=function(){renderIDetail(GEN_LIBS[idx],'生图记录');showView('idetail');};});
+  GEN_LIBS.forEach(function(t,i){
+    var m={t:'ai',status:'ok',model:(i===1?'即梦·豆包 Seedream':'SDXL 1.0 底模'),size:'1:1',count:1,images:[i],sceneName:t,note:'',time:'生成记录',source:(i===1?'api':'local')};
+    g.appendChild(genRcard(i,m,function(){
+      GEN_LIBS.splice(i,1);toast('已删除该张生成图');renderGenLibDrawer();
+    }));
+  });
+}
+function genRcard(idx,m,onDel){
+  var card=document.createElement('div');card.className='rcard';
+  var ph=document.createElement('div');ph.className='rplace';ph.style.background=PALETTES[m.images[0]%PALETTES.length];
+  ph.innerHTML='<span>图'+(idx+1)+' · AI生成</span>';
+  if(m.source==='api'){var at=document.createElement('span');at.className='api-tag';at.textContent='API';ph.appendChild(at);}
+  var aitag=document.createElement('div');aitag.className='ai-tag';aitag.textContent='AI生成';ph.appendChild(aitag);
+  var more=document.createElement('button');more.className='more';more.textContent='···';ph.appendChild(more);
+  var menu=document.createElement('div');menu.className='imenu';
+  var items=[
+    {t:'查看',fn:function(){openView(0,m);}},
+    {t:'下载',fn:function(){toast('已开始下载 图'+(idx+1)+'（PNG）');}},
+    {t:'删除',danger:true,fn:onDel},
+    {t:'超清放大',fn:function(){upscaleImage(0,m);}},
+    {t:'以图生图',fn:function(){openCnForImage(0,m);}}
+  ];
+  items.forEach(function(it){
+    var mi=document.createElement('div');mi.className='mi'+(it.danger?' danger':'');
+    mi.textContent=it.t;
+    mi.onclick=function(e){e.stopPropagation();closeAllMenus();it.fn();};
+    menu.appendChild(mi);
+  });
+  more.onclick=function(e){e.stopPropagation();var w=menu.classList.contains('open');closeAllMenus();if(!w)menu.classList.add('open');};
+  card.appendChild(ph);card.appendChild(menu);return card;
 }
 genLibBtn.onclick=function(){chatWrapEl.classList.contains('drawer-open')?closeGenLib():openGenLib();};
 document.getElementById('genLibClose').onclick=closeGenLib;
@@ -2096,11 +2051,21 @@ document.getElementById('newConv').onclick=function(){
 function buildMenu(containerId,items,isActive,onClick){
   var c=document.getElementById(containerId);c.innerHTML='';
   items.forEach(function(it){
+    if(it&&it.group){
+      var g=document.createElement('div');g.className='mgrp';
+      g.appendChild(document.createTextNode(it.group));
+      if(it.tag){var tg=document.createElement('span');tg.className='grp-tag'+(it.api?' api':'');tg.textContent=it.tag;g.appendChild(tg);}
+      if(it.mark){var mk=document.createElement('span');mk.className='newflag';mk.style.fontSize='8px';mk.style.padding='0 4px';mk.textContent=it.mark;g.appendChild(mk);}
+      c.appendChild(g);
+      return;
+    }
     var d=document.createElement('div');
     d.className='mi'+(isActive(it)?' active':'');
+    if(typeof it==='object'&&it.name)d.setAttribute('data-name',it.name);
     var label=typeof it==='string'?it:(typeof it==='number'?(it+'张'):it.name);
     var sub=(typeof it==='object'&&it.sub)?it.sub:(typeof it==='object'&&it.res?it.res:'');
-    d.innerHTML=label+(sub?'<span class="sub">'+sub+'</span>':'');
+    var apiDot=(typeof it==='object'&&it.provider)?'<span class="api-dot"></span>':'';
+    d.innerHTML=apiDot+label+(sub?'<span class="sub">'+sub+'</span>':'');
     d.onclick=function(e){e.stopPropagation();onClick(it);closeAllMenus();};
     c.appendChild(d);
   });
@@ -2112,11 +2077,112 @@ function bindMenu(selId,menuId){
     closeAllMenus();if(!w)m.classList.add('open');
   };
 }
-buildMenu('menuModel',MODELS,function(m){return state.model===m.name;},function(m){state.model=m.name;document.getElementById('modelVal').textContent=m.name;toast('已切换模型：'+m.name);});
+/* 模型菜单（本地 + API 分组） */
+var modelMenuItems=[{group:'本地模型',tag:'本地部署'}].concat(MODELS.slice(0,6).map(function(m){return {name:m.name,sub:m.sub};})).concat([{group:'平台 API 模型'}]).concat(API_MODELS.map(function(m){return {name:m.name,sub:m.sub,provider:m.provider};}));
+function updateApiUI(){
+  var api=isApiModel(state.model);
+  document.getElementById('selLora').classList.toggle('disabled',api);
+  advSec.classList.toggle('api-mode',api);
+}
+function pickModel(m){
+  state.model=m.name;
+  document.getElementById('modelVal').textContent=m.name;
+  updateApiUI();
+  document.querySelectorAll('#menuModel .mi').forEach(function(mi){mi.classList.toggle('active',mi.getAttribute('data-name')===m.name);});
+  toast('已切换模型：'+m.name+(isApiModel(m.name)?'（平台 API）':''));
+}
+buildMenu('menuModel',modelMenuItems,function(m){return state.model===m.name;},function(m){pickModel(m);});
 buildMenu('menuScene',SCENES,function(s){return state.scene===s.name;},function(s){applyScene(s);});
 buildMenu('menuSize',SIZES,function(s){return state.size===s.name;},function(s){state.size=s.name;document.getElementById('sizeVal').textContent=s.name;});
 buildMenu('menuCount',[1,2,3,4,5],function(c){return state.count===c;},function(c){state.count=c;document.getElementById('countVal').textContent=c+'张';document.getElementById('advPer').value=c;document.getElementById('advBatch').value=1;advCount();});
 bindMenu('selModel','menuModel');bindMenu('selScene','menuScene');bindMenu('selSize','menuSize');bindMenu('selCount','menuCount');
+
+/* ===== 生图模型选择大弹窗（对齐训练基础模型选择弹窗） ===== */
+var mdlOverlay=document.getElementById('mdlOverlay');
+var mdlTab='official', mdlFilter='all', mdlKW='';
+function mdlSource(){
+  var off=MODELS.map(function(m){return {name:m.name,base:m.base,sub:m.sub,pal:m.pal,official:true,type1:'基础底模'};});
+  var mine=TRAIN_MINE.map(function(m){return {name:m[0],base:m[1],sub:m[2],pal:m[3],official:false,type1:'我的模型'};});
+  return mdlTab==='official'?off:mine;
+}
+function mdlFiltered(){
+  var list=mdlSource();
+  if(mdlFilter==='fav')list=list.filter(function(x){return isFavModel(x.name);});
+  if(mdlKW)list=list.filter(function(x){return x.name.indexOf(mdlKW)>=0||(x.sub||'').indexOf(mdlKW)>=0;});
+  return list;
+}
+function renderMdlPicker(){
+  var list=mdlFiltered();
+  var html='';
+  if(list.length){
+    html=list.map(function(m){
+      var sel=state.model===m.name;
+      var corner=m.official?'<span class="corner-tag official">官方</span>':'<span class="corner-tag mine">我的</span>';
+      return '<div class="sm-card'+(sel?' selected':'')+'">'+
+        '<div class="sw" style="background:'+m.pal+';">'+corner+'<span class="smt">CheckPoint</span><span class="smv">'+m.base+'</span></div>'+
+        '<div class="smn">'+m.name+'</div>'+
+        '<div class="smd">'+m.sub+'</div>'+
+        '<div class="smops">'+
+          '<span class="op" data-mdlact="view" data-name="'+m.name+'">查看</span>'+
+          '<span class="op orange" data-mdlact="pick" data-name="'+m.name+'">选择</span>'+
+        '</div>'+
+      '</div>';
+    }).join('');
+  }else{
+    html='<div class="mdl-empty">暂无匹配的模型</div>';
+  }
+  document.getElementById('mdlBody').innerHTML=html;
+  document.querySelectorAll('#mdlBody [data-mdlact]').forEach(function(op){
+    op.onclick=function(e){
+      e.stopPropagation();
+      var name=op.getAttribute('data-name'), act=op.getAttribute('data-mdlact');
+      var m=mdlSource().filter(function(x){return x.name===name;})[0];
+      if(!m)return;
+      if(act==='pick'){
+        pickModel({name:m.name});
+        mdlOverlay.classList.remove('open');
+      }else{
+        mdlOverlay.classList.remove('open');
+        renderMDetail(m.name,m.type1,m.base);
+        showView('mdetail');
+      }
+    };
+  });
+}
+function openMdlPicker(){mdlKW='';var kw=document.getElementById('mdlKW');if(kw)kw.value='';renderMdlPicker();mdlOverlay.classList.add('open');}
+document.getElementById('mdlClose').onclick=function(){mdlOverlay.classList.remove('open');};
+mdlOverlay.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
+document.querySelectorAll('#mdlOverlay [data-mdltab]').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('#mdlOverlay [data-mdltab]').forEach(function(x){x.classList.remove('active');x.classList.remove('orange');});
+    b.classList.add('active');b.classList.add('orange');
+    mdlTab=b.getAttribute('data-mdltab');
+    mdlFilter='all';document.getElementById('mdlFilterLabel').textContent='全部';
+    mdlKW='';document.getElementById('mdlKW').value='';
+    renderMdlPicker();
+  };
+});
+var mdlFilterBtn=document.getElementById('mdlFilterBtn');
+var mdlFilterDrop=document.getElementById('mdlFilterDrop');
+mdlFilterBtn.onclick=function(e){e.stopPropagation();mdlFilterDrop.style.display=mdlFilterDrop.style.display==='none'?'block':'none';};
+mdlFilterDrop.querySelectorAll('.fav-opt').forEach(function(o){
+  o.onclick=function(){
+    mdlFilter=o.getAttribute('data-filter');
+    document.getElementById('mdlFilterLabel').textContent=mdlFilter==='fav'?'我的收藏':'全部';
+    mdlFilterDrop.style.display='none';renderMdlPicker();
+  };
+});
+document.addEventListener('click',function(e){if(!e.target.closest('#mdlFilterBtn')&&!e.target.closest('#mdlFilterDrop'))mdlFilterDrop.style.display='none';});
+function mdlDoSearch(){mdlKW=document.getElementById('mdlKW').value.trim();renderMdlPicker();}
+document.getElementById('mdlSearchBtn').onclick=mdlDoSearch;
+document.getElementById('mdlKW').addEventListener('keydown',function(e){if(e.key==='Enter')mdlDoSearch();});
+var mdlMoreBtn=document.createElement('div');
+mdlMoreBtn.className='menu-more';
+mdlMoreBtn.innerHTML='浏览全部模型 <span style="font-size:13px;">›</span>';
+mdlMoreBtn.addEventListener('click',function(e){e.stopPropagation();closeAllMenus();openMdlPicker();});
+var apiGrp=null;
+Array.prototype.forEach.call(document.querySelectorAll('#menuModel .mgrp'),function(g){if(g.textContent.indexOf('平台 API')>=0)apiGrp=g;});
+if(apiGrp){apiGrp.parentNode.insertBefore(mdlMoreBtn,apiGrp);}else{document.getElementById('menuModel').appendChild(mdlMoreBtn);}
 
 /* ===== LoRA 风格模型弹窗 ===== */
 var LORA_MODELS=[
@@ -2172,7 +2238,10 @@ function renderLorGrid(){
     };
   });
 }
-document.getElementById('selLora').querySelector('button').onclick=function(){lorOverlay.classList.add('open');renderLorGrid();};
+document.getElementById('selLora').querySelector('button').onclick=function(){
+  if(isApiModel(state.model)){toast('当前为 API 模型，暂不支持 LoRA 风格叠加（LoRA 需本地底模推理）');return;}
+  lorOverlay.classList.add('open');renderLorGrid();
+};
 document.getElementById('lorClose').onclick=function(){lorOverlay.classList.remove('open');};
 lorOverlay.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
 document.querySelectorAll('.lortabs button').forEach(function(b){
@@ -2321,45 +2390,59 @@ renderTransGrid();
 
 /* ===== Lora训练 三步向导 ===== */
 var TRAIN_MODELS=[
-  ['Qwen-Image 底模','Qwen-Image','文字渲染强',PALETTES[0],'↓0 ▶321 ⊙0 🔥0'],
-  ['Flux.2 klein 底模','Flux.2','写实标杆',PALETTES[1],'↓0 ▶162 ⊙0 🔥0'],
+  ['SD 1.5 底模','SD 1.5','LoRA生态最大',PALETTES[0],'↓0 ▶321 ⊙0 🔥0'],
+  ['FLUX.1 dev 底模','FLUX.1','写实质量标杆',PALETTES[1],'↓0 ▶162 ⊙0 🔥0'],
   ['SDXL 1.0 底模','SDXL 1.0','生态最大',PALETTES[2],'↓9 ▶6143 ⊙5 🔥0'],
-  ['Flux.1 schnell 底模','Flux.1','快速出图',PALETTES[3],'↓0 ▶476 ⊙0 🔥0'],
+  ['FLUX.1 schnell 底模','FLUX.1','快速出图',PALETTES[3],'↓0 ▶476 ⊙0 🔥0'],
   ['写实摄影底模','SDXL 1.0','真实光影',PALETTES[4],'↓3 ▶1280 ⊙1 🔥0'],
-  ['高清人像底模','Flux.1','人像细节',PALETTES[5],'↓1 ▶956 ⊙0 🔥0'],
+  ['高清人像底模','FLUX.1','人像细节',PALETTES[5],'↓1 ▶956 ⊙0 🔥0'],
   ['建筑空间底模','SD 1.5','场景透视',PALETTES[0],'↓2 ▶742 ⊙0 🔥0'],
   ['极速出图底模','SD 1.5','低显存快出',PALETTES[2],'↓5 ▶2210 ⊙3 🔥0']
 ];
 var TRAIN_MINE=[
   ['我的仓储仓库底模','SDXL 1.0','自行上传',PALETTES[3],'↓0 ▶12 ⊙0 🔥0'],
-  ['我的集装箱底模','Flux.2','自行上传',PALETTES[4],'↓0 ▶8 ⊙0 🔥0']
+  ['我的集装箱底模','FLUX.1','自行上传',PALETTES[4],'↓0 ▶8 ⊙0 🔥0']
 ];
-var smTab='official';
+var smTab='official', smFilter='all', smKW='';
 var TRAIN_PICKED=null;
+function smData(){return smTab==='official'?TRAIN_MODELS:TRAIN_MINE;}
 function renderSmGrid(){
-  var data=smTab==='official'?TRAIN_MODELS:TRAIN_MINE;
-  document.getElementById('smGrid').innerHTML=data.map(function(m,i){
-    var corner=smTab==='official'?'<span class="corner-tag official">官方</span>':'<span class="corner-tag mine">我的</span>';
-    return '<div class="sm-card">'+
-      '<div class="sw" style="background:'+m[3]+';">'+corner+'<span class="smt">CheckPoint</span><span class="smv">'+m[1]+'</span></div>'+
-      '<div class="smn">'+m[0]+'</div>'+
-      '<div class="smd">'+m[2]+'</div>'+
-      '<div class="smops"><span class="op" data-smact="view" data-idx="'+i+'">查看</span><span class="op orange" data-smact="pick" data-idx="'+i+'">选择</span><span class="op gray" data-smact="rm" data-idx="'+i+'">移除模型库</span></div>'+
-    '</div>';
-  }).join('');
+  var all=smData();
+  var data=all.filter(function(m){
+    if(smFilter==='fav'&&!isFavModel(m[0]))return false;
+    if(smKW&&m[0].indexOf(smKW)<0&&(m[2]||'').indexOf(smKW)<0)return false;
+    return true;
+  });
+  var html='';
+  if(data.length){
+    html=data.map(function(m){
+      var corner=smTab==='official'?'<span class="corner-tag official">官方</span>':'<span class="corner-tag mine">我的</span>';
+      return '<div class="sm-card">'+
+        '<div class="sw" style="background:'+m[3]+';">'+corner+'<span class="smt">CheckPoint</span><span class="smv">'+m[1]+'</span></div>'+
+        '<div class="smn">'+m[0]+'</div>'+
+        '<div class="smd">'+m[2]+'</div>'+
+        '<div class="smops"><span class="op" data-smact="view" data-name="'+m[0]+'">查看</span><span class="op orange" data-smact="pick" data-name="'+m[0]+'">选择</span></div>'+
+      '</div>';
+    }).join('');
+  }else{
+    html='<div class="mdl-empty">暂无匹配的模型</div>';
+  }
+  document.getElementById('smGrid').innerHTML=html;
   document.querySelectorAll('#smGrid [data-smact]').forEach(function(op){
     op.onclick=function(e){
       e.stopPropagation();
-      var i=+op.getAttribute('data-idx'),act=op.getAttribute('data-smact');
+      var name=op.getAttribute('data-name'),act=op.getAttribute('data-smact');
+      var m=all.filter(function(x){return x[0]===name;})[0];
+      if(!m)return;
       if(act==='pick'){
-        TRAIN_PICKED=data[i];
-        document.getElementById('baseModelBox').innerHTML='<div class="bm-pick"><div class="sw" style="background:'+TRAIN_PICKED[3]+';"></div><div><div class="bn">'+TRAIN_PICKED[0]+'</div><div class="bt">CheckPoint · '+TRAIN_PICKED[1]+' · '+TRAIN_PICKED[2]+'</div></div></div>';
+        TRAIN_PICKED=m;
+        document.getElementById('baseModelBox').innerHTML='<div class="bm-pick"><div class="sw" style="background:'+m[3]+';"></div><div><div class="bn">'+m[0]+'</div><div class="bt">CheckPoint · '+m[1]+' · '+m[2]+'</div></div></div>';
         document.getElementById('smModal').classList.remove('open');
-        toast('已选择基础模型：'+TRAIN_PICKED[0]);
-      }else if(act==='rm'){
-        toast('原型演示：已从模型库移除');
+        toast('已选择基础模型：'+m[0]);
       }else{
-        toast('原型演示：查看模型详情');
+        document.getElementById('smModal').classList.remove('open');
+        renderMDetail(m[0],smTab==='official'?'基础底模':'我的模型',m[1]);
+        showView('mdetail');
       }
     };
   });
@@ -2373,9 +2456,25 @@ document.querySelectorAll('.sm-bar button[data-smtab]').forEach(function(b){
   b.onclick=function(){
     document.querySelectorAll('.sm-bar button[data-smtab]').forEach(function(x){x.classList.remove('active');x.classList.remove('orange');});
     b.classList.add('active');b.classList.add('orange');
-    smTab=b.getAttribute('data-smtab');renderSmGrid();
+    smTab=b.getAttribute('data-smtab');
+    smFilter='all';document.getElementById('smFilterLabel').textContent='全部';
+    smKW='';document.getElementById('smKW').value='';
+    renderSmGrid();
   };
 });
+var smFilterBtn=document.getElementById('smFilterBtn'),smFilterDrop=document.getElementById('smFilterDrop');
+smFilterBtn.onclick=function(e){e.stopPropagation();smFilterDrop.style.display=smFilterDrop.style.display==='none'?'block':'none';};
+smFilterDrop.querySelectorAll('.fav-opt').forEach(function(o){
+  o.onclick=function(){
+    smFilter=o.getAttribute('data-filter');
+    document.getElementById('smFilterLabel').textContent=smFilter==='fav'?'我的收藏':'全部';
+    smFilterDrop.style.display='none';renderSmGrid();
+  };
+});
+document.addEventListener('click',function(e){if(!e.target.closest('#smFilterBtn')&&!e.target.closest('#smFilterDrop'))smFilterDrop.style.display='none';});
+function smDoSearch(){smKW=document.getElementById('smKW').value.trim();renderSmGrid();}
+document.getElementById('smSearchBtn').onclick=smDoSearch;
+document.getElementById('smKW').addEventListener('keydown',function(e){if(e.key==='Enter')smDoSearch();});
 document.getElementById('smModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
 function trainSetStep(n){
   document.getElementById('ts1').classList.toggle('active',n===1);
@@ -2533,50 +2632,7 @@ document.querySelectorAll('#doneWrap .tabs2 button').forEach(function(b){
   };
 });
 
-/* ===== 在线生图 4 Tab ===== */
 var GEN_LIBS=['港口码头黄昏','仓库内部全景','集装箱堆场','冷链冷库','质检工作台','运输车队','分拣航拍','堆场全景'];
-function renderGenLib(){
-  document.getElementById('genLibGrid').innerHTML=GEN_LIBS.map(function(t,i){return imgHtml(i,t,'个人AI图库');}).join('');
-  document.querySelectorAll('#genLibGrid .mcard').forEach(function(c,idx){c.onclick=function(){renderIDetail(GEN_LIBS[idx],'个人AI图库');showView('idetail');};});
-}
-document.querySelectorAll('#view-generate .gtabs button').forEach(function(b){
-  b.onclick=function(){
-    document.querySelectorAll('#view-generate .gtabs button').forEach(function(x){x.classList.remove('active');});
-    b.classList.add('active');
-    var t=b.getAttribute('data-gtab');
-    document.querySelectorAll('#view-generate .gpanel').forEach(function(p){p.classList.remove('active');});
-    document.getElementById('gp-'+t).classList.add('active');
-    document.getElementById('view-generate').classList.toggle('libmode',t==='lib');
-    if(t==='lib'){renderGenLib();}
-  };
-});
-
-/* ===== 快捷提示词（下拉） + 模拟生图 ===== */
-document.querySelectorAll('#view-generate .ptip2-hd').forEach(function(hd){
-  hd.onclick=function(){hd.parentElement.classList.toggle('open');};
-});
-document.querySelectorAll('#view-generate .ptip2-words').forEach(function(w){
-  w.querySelectorAll('button').forEach(function(b){
-    b.onclick=function(){
-      var panel=w.closest('.gpanel');
-      var box=w.getAttribute('data-box');
-      var pbs=panel.querySelectorAll('.promptbox');
-      var ta=(box==='pos'?pbs[0]:pbs[1]).querySelector('textarea');
-      var word=b.getAttribute('data-ptip');
-      ta.value=ta.value&&ta.value.trim()?(ta.value.trim()+', '+word):word;
-      ta.focus();
-    };
-  });
-});
-function simulateGen(){
-  var prev=document.getElementById('genPrev');
-  var pal=PALETTES[Math.floor(Math.random()*PALETTES.length)];
-  prev.innerHTML='<div style="color:#B7BFCC;font-size:13px;">生成中...</div>';
-  setTimeout(function(){
-    prev.innerHTML='<div style="position:absolute;inset:0;border-radius:10px;background:'+pal+';display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-direction:column;gap:6px;font-weight:600;"><span>AI生成</span><span style="font-size:11px;opacity:.85;font-weight:400;">物流场景 · 样例图</span></div>';
-  },1600);
-}
-document.getElementById('genRun').onclick=simulateGen;
 
 /* ===== 发布页类别下拉 ===== */
 var PUB_CATS=['仓储仓库','货运卡车','集装箱','港口码头','冷链物流','分拣配送','质检场景','物流设备'];
@@ -2585,16 +2641,29 @@ function bindPubSel(selId,valId,ddId,opts){
   document.getElementById(selId).onclick=function(e){e.stopPropagation();var m=document.getElementById(ddId);var w=m.classList.contains('open');closeAllMenus();if(!w)m.classList.add('open');};
   document.getElementById(ddId).querySelectorAll('.mi').forEach(function(mi){mi.onclick=function(e){e.stopPropagation();document.getElementById(valId).textContent=mi.textContent;closeAllMenus();};});
 }
-bindPubSel('catSel1','catVal1','catDD1',PUB_CATS);
-bindPubSel('catSel2','catVal2','catDD2',PUB_CATS);
+bindPubSel('typeSel3','typeVal3','typeDD3',['CheckPoint','LoRA']);
+bindPubSel('baseSel3','baseVal3','baseDD3',['SD 1.5','SDXL 1.0','SD 3.5 Large','FLUX.1 dev','FLUX.1 schnell']);
 bindPubSel('catSel3','catVal3','catDD3',PUB_CATS);
 bindPubSel('catSel4','catVal4','catDD4',PUB_CATS);
-document.getElementById('pubGo1').onclick=function(){toast('AI图片已上传到我的发布（仅自己可见）');showView('mine');renderMine('img','');};
-document.getElementById('pubGo2').onclick=function(){toast('设计图片已上传到我的发布（仅自己可见）');showView('mine');renderMine('lib','');};
+
+var PUB_TAGS=['写实摄影','航拍视角','仓库内景','港口码头','集装箱','卡车车队','冷链冷库','分拣流水线','质检场景','物流设备'];
+function bindTagPicker(chipsId,inputId,addBtnId,clearBtnId){
+  var chips=document.getElementById(chipsId),input=document.getElementById(inputId),add=document.getElementById(addBtnId),clear=document.getElementById(clearBtnId);
+  function render(list){
+    chips.innerHTML=list.map(function(t){return '<button type="button" class="tagchip'+(t.on?' on':'')+'" data-tag="'+t.name+'">'+t.name+'</button>';}).join('');
+    chips.querySelectorAll('.tagchip').forEach(function(b){b.onclick=function(){b.classList.toggle('on');};});
+  }
+  var list=PUB_TAGS.map(function(n){return {name:n,on:false};});
+  render(list);
+  add.onclick=function(){var v=(input.value||'').trim();if(!v){toast('请输入标签内容');return;}if(list.some(function(t){return t.name===v;})){toast('标签已存在');return;}list.push({name:v,on:true});render(list);input.value='';};
+  input.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();add.click();}};
+  clear.onclick=function(){list.forEach(function(t){t.on=false;});render(list);};
+}
+bindTagPicker('modelTagChips','modelTagInput','modelTagAdd','modelTagClear');
+bindTagPicker('wfTagChips','wfTagInput','wfTagAdd','wfTagClear');
+
 document.getElementById('pubGo3').onclick=function(){toast('模型已上传到我的发布（仅自己可见）');showView('mine');renderMine('model','');};
-document.getElementById('pubGo4').onclick=function(){toast('原型演示：进入下一步「添加版本」');};
-document.getElementById('backPub1').onclick=function(){showView('home');};
-document.getElementById('backPub2').onclick=function(){showView('home');};
+document.getElementById('pubGo4').onclick=function(){toast('工作流已上传到我的发布（仅自己可见）');showView('mine');renderMine('wf','');};
 document.getElementById('backPub3').onclick=function(){showView('home');};
 document.getElementById('backPub4').onclick=function(){showView('home');};
 
@@ -2611,14 +2680,6 @@ var MINE_MODELS=[
   ['叉车作业LoRA','LoRA','Flux.1 D','↓16 ▶2','物流设备'],
   ['货运卡车LoRA','LoRA','Flux.1 D','↓28 ▶6','货运卡车']
 ];
-var MINE_IMGS=[
-  ['港口码头黄昏','港口码头'],['仓库内部全景','仓储仓库'],['集装箱堆场','集装箱'],['冷链冷库','冷链物流'],
-  ['分拣流水线','分拣配送'],['质检工作台','质检场景'],['厢式货车','货运卡车'],['AGV搬运作业','物流设备']
-];
-var MINE_LIBS=[
-  ['物流场景模板库','仓储仓库'],['集装箱素材','集装箱'],['仓储货架素材','仓储仓库'],['分拣流水线素材','分拣配送'],
-  ['冷链冷库素材','冷链物流'],['港口码头素材','港口码头']
-];
 var MINE_WFS=[
   ['物流生图工作流','仓储仓库'],['仓库场景工作流','仓储仓库'],['集装箱调色工作流','集装箱'],['分拣动效工作流','分拣配送'],
   ['冷链打光工作流','冷链物流'],['港口航拍工作流','港口码头']
@@ -2626,8 +2687,10 @@ var MINE_WFS=[
 var mineType='';
 function renderMine(cat,type){
   if(arguments.length>1)mineType=type||'';
-  document.querySelectorAll('#view-mine .mside-item').forEach(function(x){x.classList.toggle('active',x.getAttribute('data-mcat')===cat);});
-  var titles={model:'我的发布 · 模型',img:'我的发布 · AI图片',lib:'我的发布 · 图库',wf:'我的发布 · 工作流'};
+  if(cat!=='wf')cat='model';
+  var mc={model:MINE_MODELS.length,wf:MINE_WFS.length};
+  document.querySelectorAll('#view-mine .mside-item').forEach(function(x){var k=x.getAttribute('data-mcat');if(mc[k]!==undefined){var b=x.querySelector('b');if(b)b.textContent=mc[k];}x.classList.toggle('active',x.getAttribute('data-mcat')===cat);});
+  var titles={model:'我的发布 · 模型',wf:'我的发布 · 工作流'};
   document.getElementById('mineTitle').textContent=titles[cat];
   var f=document.getElementById('mineFilter');
   f.innerHTML=(['全部'].concat(SCENE_CATS)).map(function(c){
@@ -2637,20 +2700,34 @@ function renderMine(cat,type){
     b.onclick=function(){renderMine(cat,b.getAttribute('data-ft'));};
   });
   var g=document.getElementById('mineGrid');
-  var arr=cat==='model'?MINE_MODELS:(cat==='img'?MINE_IMGS:(cat==='lib'?MINE_LIBS:MINE_WFS));
+  var arr=cat==='model'?MINE_MODELS:MINE_WFS;
   if(mineType)arr=arr.filter(function(x){return x[x.length-1]===mineType;});
   if(cat==='model'){g.innerHTML=arr.map(function(m,i){return mcardHtml(i,m[0],m[1],m[2],m[3],'mine');}).join('');g.querySelectorAll('.mcard').forEach(function(c,idx){c.onclick=function(){renderMDetail(arr[idx][0],arr[idx][1],arr[idx][2]);showView('mdetail');};});}
-  else if(cat==='wf'){g.innerHTML=arr.map(function(t,i){return mcardHtml(i,t[0],'Workflow','本平台','▶0','mine');}).join('');g.querySelectorAll('.mcard').forEach(function(c,idx){c.onclick=function(){renderWfDetail(arr[idx][0]);showView('wfdetail');};});}
-  else{g.innerHTML=arr.map(function(t,i){return imgHtml(i,t[0],cat==='img'?'我的AI图片':'我的图库','mine');}).join('');g.querySelectorAll('.mcard').forEach(function(c,idx){c.onclick=function(){renderIDetail(arr[idx][0],cat==='img'?'AI画廊':'设计图库');showView('idetail');};});}
+  else{g.innerHTML=arr.map(function(t,i){return mcardHtml(i,t[0],'Workflow','本平台','▶0','mine');}).join('');g.querySelectorAll('.mcard').forEach(function(c,idx){c.onclick=function(){renderWfDetail(arr[idx][0]);showView('wfdetail');};});}
 }
+var FAV_MODELS=modelData.slice(0,9);
+function isFavModel(name){return FAV_MODELS.some(function(f){return f[0]===name;});}
+function toggleFavModel(name,type1,type2){
+  var i=-1;for(var k=0;k<FAV_MODELS.length;k++){if(FAV_MODELS[k][0]===name){i=k;break;}}
+  if(i>=0){FAV_MODELS.splice(i,1);return false;}
+  FAV_MODELS.push([name,type1,type2,'下载 0']);return true;
+}
+var FAV_IMGS=galleryData.slice(0,8);
+var FAV_WFS=wfData.slice(0,6);
+function isFavImg(name){return FAV_IMGS.indexOf(name)>=0;}
+function toggleFavImg(name){var i=FAV_IMGS.indexOf(name);if(i>=0){FAV_IMGS.splice(i,1);return false;}FAV_IMGS.push(name);return true;}
+function isFavWf(name){return FAV_WFS.some(function(w){return w[0]===name;});}
+function toggleFavWf(name){var i=-1;for(var k=0;k<FAV_WFS.length;k++){if(FAV_WFS[k][0]===name){i=k;break;}}if(i>=0){FAV_WFS.splice(i,1);return false;}FAV_WFS.push([name,'Workflow','ComfyUI','下载 0']);return true;}
 function renderFav(cat){
-  document.querySelectorAll('#view-fav .mside-item').forEach(function(x){x.classList.toggle('active',x.getAttribute('data-mcat')===cat);});
-  var titles={model:'收藏的模型',img:'收藏的AI图片',lib:'收藏的图库',wf:'收藏的工作流'};
+  if(cat!=='model'&&cat!=='wf')cat='img';
+  var fc={img:FAV_IMGS.length,model:FAV_MODELS.length,wf:FAV_WFS.length};
+  document.querySelectorAll('#view-fav .mside-item').forEach(function(x){var k=x.getAttribute('data-mcat');if(fc[k]!==undefined){var b=x.querySelector('b');if(b)b.textContent=fc[k];}x.classList.toggle('active',x.getAttribute('data-mcat')===cat);});
+  var titles={model:'收藏的模型',img:'收藏的AI图片',wf:'收藏的工作流'};
   document.getElementById('favTitle').textContent=titles[cat];
   var g=document.getElementById('favGrid');
-  if(cat==='model'){g.innerHTML=MINE_MODELS.map(function(m,i){return mcardHtml(i,m[0],m[1],m[2],m[3]);}).join('');g.querySelectorAll('.mcard').forEach(function(c,idx){c.onclick=function(){renderMDetail(MINE_MODELS[idx][0],MINE_MODELS[idx][1],MINE_MODELS[idx][2]);showView('mdetail');};});}
-  else if(cat==='wf'){g.innerHTML=MINE_WFS.map(function(t,i){return mcardHtml(i,t[0],'Workflow','本平台','▶0');}).join('');g.querySelectorAll('.mcard').forEach(function(c,idx){c.onclick=function(){renderWfDetail(MINE_WFS[idx][0]);showView('wfdetail');};});}
-  else{g.innerHTML=(cat==='img'?MINE_IMGS:MINE_LIBS).map(function(t,i){return imgHtml(i,t[0],cat==='img'?'收藏的AI图片':'收藏的图库');}).join('');g.querySelectorAll('.mcard').forEach(function(c,idx){c.onclick=function(){renderIDetail((cat==='img'?MINE_IMGS:MINE_LIBS)[idx][0],cat==='img'?'AI画廊':'设计图库');showView('idetail');};});}
+  if(cat==='model'){g.innerHTML=FAV_MODELS.map(function(m,i){return mcardHtml(i,m[0],m[1],m[2],'下载 '+(i+3)*137);}).join('');g.querySelectorAll('.mcard').forEach(function(c,idx){c.onclick=function(){renderMDetail(FAV_MODELS[idx][0],FAV_MODELS[idx][1],FAV_MODELS[idx][2]);showView('mdetail');};});}
+  else if(cat==='wf'){g.innerHTML=FAV_WFS.map(function(w,i){return mcardHtml(i,w[0],'Workflow','ComfyUI',w[3]);}).join('');g.querySelectorAll('.mcard').forEach(function(c,idx){c.onclick=function(){renderWfDetail(FAV_WFS[idx][0]);showView('wfdetail');};});}
+  else{g.innerHTML=FAV_IMGS.map(function(t,i){return imgHtml(i,t,'收藏的AI图片');}).join('');g.querySelectorAll('.mcard').forEach(function(c,idx){c.onclick=function(){renderIDetail(FAV_IMGS[idx],'AI画廊');showView('idetail');};});}
 }
 document.querySelectorAll('#view-mine .mside-item').forEach(function(x){x.onclick=function(){renderMine(x.getAttribute('data-mcat'),'');};});
 document.querySelectorAll('#view-fav .mside-item').forEach(function(x){x.onclick=function(){renderFav(x.getAttribute('data-mcat'));};});
@@ -2755,8 +2832,8 @@ function drawWfLinks(){
   });
   window.addEventListener('resize',drawWfLinks);
 })();
-var WF_CPS=[['仓储仓库底模SDXL','SDXL 1.0','物流仓库写实'],['Qwen-Image 底模','Qwen-Image','中文理解强 · 开源'],['Flux.2 klein 底模','Flux.2','开源质量标杆'],['SDXL 1.0 底模','SDXL 1.0','生态最大'],['Flux.1 schnell 底模','Flux.1','快速出图'],['物流场景底模','SDXL 1.0','综合物流场景']];
-var WF_CPS_MINE=[['我的仓储底模','SDXL 1.0','自行上传'],['我的港口底模','Flux.2','自行上传']];
+var WF_CPS=[['SDXL 1.0 底模','SDXL 1.0','兼容海量LoRA'],['SD 1.5 底模','SD 1.5','LoRA生态最大'],['FLUX.1 dev 底模','FLUX.1','写实质量标杆'],['SD 3.5 Large 底模','SD 3.5','画质最强'],['FLUX.1 schnell 底模','FLUX.1','快速出图'],['物流场景底模','SDXL 1.0','综合物流场景']];
+var WF_CPS_MINE=[['我的仓储底模','SDXL 1.0','自行上传'],['我的港口底模','FLUX.1','自行上传']];
 function openWfCp(){
   var modal=document.createElement('div');
   modal.className='modal open';
@@ -2817,12 +2894,16 @@ document.getElementById('wfRun').onclick=function(){
 var WF_DATAS=['物流生图工作流','仓库场景工作流','集装箱调色工作流','分拣动效工作流','冷链打光工作流','港口航拍工作流','货运车队工作流','质检标注工作流'];
 function renderWfDetail(name){
   state.detailFrom=state.view;
+  state._detailWf=name;
   document.getElementById('wfName').textContent=name;
   document.getElementById('wfDetailTitle').textContent=name;
   document.getElementById('wfMeta').innerHTML='<span>发布日期：2026-07-12 10:20:33</span><span>Workflow</span><span>物流场景</span>';
   var priv=state.view==='mine';
-  document.getElementById('wfCmtBox').style.display=priv?'none':'';
   document.getElementById('wfDlBtns').style.display=priv?'none':'';
+  var wfFav=isFavWf(name);
+  var wfFavBtn=document.getElementById('wfFavBtn');
+  wfFavBtn.textContent=wfFav?'已收藏':'收藏';
+  wfFavBtn.classList.toggle('orange',wfFav);
   var wfcr=document.querySelector('#view-wfdetail .mdcreator span:nth-child(2)');
   if(wfcr)wfcr.textContent=priv?'仅自己可见':'管理员';
   var pal=PALETTES[(name.length*5)%PALETTES.length];
@@ -2833,32 +2914,70 @@ function renderWfDetail(name){
 }
 document.getElementById('backWf').onclick=function(){showView(state.detailFrom||'workflow');};
 document.getElementById('wfRunGo').onclick=function(){toast('已跳转到在线工作流');showView('wfgen');};
+document.getElementById('wfFavBtn').onclick=function(){
+  var n=state._detailWf;
+  var added=toggleFavWf(n);
+  this.textContent=added?'已收藏':'收藏';
+  this.classList.toggle('orange',added);
+  toast(added?'已加入我的收藏':'已取消收藏');
+};
 
 /* ===== 模型详情页 ===== */
 function renderMDetail(name,type1,type2){
   state.detailFrom=state.view;
+  state._detailModel=name;
+  state._detailType1=type1;state._detailType2=type2;
+  var apiM=API_MODELS.filter(function(x){return x.name===name;})[0];
   document.getElementById('mdName').textContent=name;
   document.getElementById('mDetailTitle').textContent=name;
-  document.getElementById('mdMeta').innerHTML='<span>发布日期：2026-06-30 15:29:33</span>';
+  var fav=isFavModel(name);
+  var favBtn=document.getElementById('mdFavBtn');
+  favBtn.textContent=fav?'已收藏':'收藏';
+  favBtn.classList.toggle('orange',fav);
+  document.getElementById('mdMeta').innerHTML=apiM
+    ?'<span>API 直连模型 · 按调用计费（费用在厂商侧）</span><span>厂商：'+apiProviderName(apiM.provider)+'</span>'
+    :'<span>发布日期：2026-06-30 15:29:33</span>';
   var priv=state.view==='mine';
   document.getElementById('mdCreator').textContent=priv?('普通用户 · '+type1+' · 仅自己可见'):('管理员 · '+type1);
-  document.getElementById('mdCmtBox').style.display=priv?'none':'';
-  document.getElementById('mdDlBtns').style.display=priv?'none':'';
+  document.getElementById('mdDlBtns').style.display=(priv||apiM)?'none':'';
   var pal=PALETTES[(name.length*7)%PALETTES.length];
   var pal2=PALETTES[(name.length*7+3)%PALETTES.length];
   document.getElementById('mdImg1').style.background=pal;
   document.getElementById('mdImg2').style.background=pal2;
-  document.getElementById('mdIntro').textContent='面向物流行业的'+type1+'模型「'+name+'」，基于 '+type2+' 底模微调，聚焦仓储/港口/冷链等真实物流场景的光影与质感表现。推荐采样器 dpmp_2m + sgm_uniform，CFG 3、步数 30（推荐 CFG 5 / STEPS 40）。';
+  if(apiM){
+    document.getElementById('mdIntro').textContent='「'+name+'」为平台 API 直连模型，由后台管理员统一配置，调用 '+apiProviderName(apiM.provider)+' 官方接口生图，无需本地部署、不占用本地算力。'+API_PROVIDERS[apiM.provider].tip+'。用户可直接选择使用，Key 与费用由平台统一在厂商侧管理。';
+  }else{
+    document.getElementById('mdIntro').textContent=(type1==='基础底模')
+      ?'平台内置基底模型「'+name+'」，属于 '+type2+' 系列，可直接用于物流场景出图，也可作为行业 LoRA 的训练底座，适配国产化环境部署。推荐采样器 dpmp_2m + sgm_uniform，CFG 5、步数 30。'
+      :'面向物流行业的'+type1+'模型「'+name+'」，基于 '+type2+' 底模微调，聚焦仓储/港口/冷链等真实物流场景的光影与质感表现。推荐采样器 dpmp_2m + sgm_uniform，CFG 3、步数 30（推荐 CFG 5 / STEPS 40）。';
+  }
 }
 document.getElementById('backModel').addEventListener('click',function(){showView(state.detailFrom||'home');});
-document.getElementById('mdChatGo').addEventListener('click',function(){toast('已跳转到对话生图（含高级参数设置）');showView('chat');});
+document.getElementById('mdChatGo').addEventListener('click',function(){
+  var n=state._detailModel||state.model;
+  var apiM=API_MODELS.filter(function(x){return x.name===n;})[0];
+  if(apiM)pickModel(apiM);
+  toast('已跳转到对话生图（含高级参数设置）');showView('chat');
+});
+document.getElementById('mdFavBtn').addEventListener('click',function(){
+  var n=state._detailModel, t1=state._detailType1||'基础底模', t2=state._detailType2||'';
+  var added=toggleFavModel(n,t1,t2);
+  this.textContent=added?'已收藏':'收藏';
+  this.classList.toggle('orange',added);
+  toast(added?'已加入我的收藏':'已取消收藏');
+});
 
 /* ===== 图片详情页 ===== */
 var NEG_PROMPT='低质量，模糊，文字水印，多余的手指，变形的物体，构图混乱';
 function renderIDetail(name,sub){
   state.detailFrom=state.view;
+  state._detailImg=name;
   document.getElementById('iDetailTitle').textContent=name;
   document.getElementById('idImgName').textContent=name;
+  var idFav=isFavImg(name);
+  var idFavBtn=document.getElementById('idFavBtn');
+  idFavBtn.textContent=idFav?'已收藏':'收藏';
+  idFavBtn.classList.toggle('orange',idFav);
   var priv=state.view==='mine';
   document.getElementById('idImg').style.background=PALETTES[(name.length*5)%PALETTES.length];
   var pos='物流场景实拍风格，'+name+'，真实感，高清细节，自然光影';
@@ -2869,12 +2988,18 @@ function renderIDetail(name,sub){
     '<div class="grow2"><span>迭代步数 Steps</span><b>30</b></div>'+
     '<div class="grow2"><span>提示词相关系数 CFG</span><b>5</b></div>'+
     '<div class="grow2"><span>随机种子 Seed</span><b>884821</b></div>';
-  document.getElementById('idCmtBox').style.display=priv?'none':'';
   document.getElementById('idCreatorRow').innerHTML=priv?'<span class="ava">I</span><span>仅自己可见</span>':'<span class="ava">I</span><span>管理员</span>';
 }
 document.getElementById('backImg').addEventListener('click',function(){showView(state.detailFrom||'home');});
 document.getElementById('idOneGo').addEventListener('click',function(){toast('已跳转到对话生图（含高级参数设置）');showView('chat');});
 document.getElementById('idCopy').addEventListener('click',function(){toast('原型演示：已复制全部提示词');});
+document.getElementById('idFavBtn').addEventListener('click',function(){
+  var n=state._detailImg;
+  var added=toggleFavImg(n);
+  this.textContent=added?'已收藏':'收藏';
+  this.classList.toggle('orange',added);
+  toast(added?'已加入我的收藏':'已取消收藏');
+});
 
 renderConvList();renderConv();
 })();
